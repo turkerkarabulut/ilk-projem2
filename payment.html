@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güvenli Ödeme | Turkpin Ödeme Sayfası</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] TURKPIN PREMİUM DEĞİŞKENLERİ --- */
+        :root {
+            --primary: #ff6a70;
+            --primary-soft: #fff5f5;
+            --secondary: #1e293b;
+            --bg-page: #f4f7fa;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --radius-xl: 30px;
+            --radius-md: 15px;
+            --shadow-float: 0 20px 40px rgba(0,0,0,0.05);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- [2] RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-dark); line-height: 1.6; }
+        a { text-decoration: none; transition: var(--transition); }
+        button { cursor: pointer; border: none; font-family: inherit; transition: var(--transition); }
+
+        .container { width: 1200px; max-width: 95%; margin: 0 auto; }
+
+        /* --- [3] CHECKOUT HEADER --- */
+        .checkout-header {
+            background: var(--white);
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo img { height: 45px; }
+
+        .payment-steps { display: flex; gap: 40px; }
+        .step { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; color: var(--text-muted); }
+        .step.active { color: var(--primary); }
+        .step.done { color: var(--success); }
+        .step-num { 
+            width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); 
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+        }
+        .step.active .step-num { border-color: var(--primary); background: var(--primary); color: white; }
+        .step.done .step-num { border-color: var(--success); background: var(--success); color: white; }
+
+        /* --- [4] ANA DÜZEN --- */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 40px;
+            padding: 50px 0 100px;
+        }
+
+        /* --- [5] SOL PANEL: ÖDEME BİLGİLERİ --- */
+        .payment-section {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 45px;
+            box-shadow: var(--shadow-float);
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--bg-page);
+        }
+
+        .section-title h2 { font-family: 'Poppins'; font-size: 24px; font-weight: 800; }
+        .section-title i { color: var(--primary); font-size: 24px; }
+
+        /* Kart Görseli (Live Preview) */
+        .card-preview-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            width: 100%;
+            height: 240px;
+            border-radius: 20px;
+            padding: 35px;
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .card-preview-box::before {
+            content: ''; position: absolute; top: -50px; right: -50px; 
+            width: 200px; height: 200px; background: rgba(255,255,255,0.03); border-radius: 50%;
+        }
+
+        .card-chip { width: 50px; height: 40px; background: linear-gradient(135deg, #fcd34d 0%, #b45309 100%); border-radius: 8px; margin-bottom: 40px; }
+        .card-num-prev { font-family: 'Courier New', monospace; font-size: 24px; letter-spacing: 4px; margin-bottom: 30px; display: block; }
+        .card-footer-prev { display: flex; justify-content: space-between; align-items: flex-end; }
+        .p-label { font-size: 10px; opacity: 0.6; text-transform: uppercase; margin-bottom: 5px; display: block; }
+        .p-val { font-size: 14px; font-weight: 700; text-transform: uppercase; }
+
+        /* Form Elemanları */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { font-size: 13px; font-weight: 800; color: var(--text-dark); padding-left: 5px; }
+        .input-group input {
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: #fafafa;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        .input-group input:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 4px var(--primary-soft); }
+
+        /* --- [6] SAĞ PANEL: SİPARİŞ ÖZETİ --- */
+        .order-summary-sidebar {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 35px;
+            box-shadow: var(--shadow-float);
+            border: 1px solid var(--border);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .summary-title { font-family: 'Poppins'; font-size: 20px; font-weight: 800; margin-bottom: 25px; }
+
+        .summary-list { margin-bottom: 25px; }
+        .mini-product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg-page);
+            font-size: 14px;
+        }
+        .mini-product strong { color: var(--primary); }
+
+        .totals-box { margin-top: 25px; padding-top: 20px; border-top: 2px dashed var(--border); }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+        .total-row.grand-total { 
+            margin-top: 20px; 
+            font-size: 26px; 
+            font-weight: 900; 
+            color: var(--secondary); 
+            border-top: 1px solid var(--bg-page);
+            padding-top: 15px;
+        }
+
+        .btn-pay-now {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 900;
+            margin-top: 30px;
+            box-shadow: 0 12px 30px rgba(255, 106, 112, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-pay-now:hover { transform: translateY(-4px); background: var(--secondary); }
+
+        /* --- [7] GÜVENLİK VE SÖZLEŞME --- */
+        .agreement-box { margin-top: 25px; font-size: 12px; color: var(--text-muted); display: flex; gap: 10px; cursor: pointer; }
+        .agreement-box input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+        .security-footer {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            opacity: 0.6;
+        }
+
+        /* Başarı Modalı */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+            display: none; align-items: center; justify-content: center; z-index: 2000;
+        }
+        .success-card {
+            background: white; padding: 60px; border-radius: 40px; text-align: center; max-width: 500px;
+            animation: popUp 0.6s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+        }
+
+        @keyframes popUp { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .payment-grid { grid-template-columns: 1fr; }
+            .payment-steps { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="checkout-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <a href="index.html"><img src="assets/img/türkpinlogo.png" alt="Turkpin"></a>
+            </div>
+            <div class="payment-steps">
+                <div class="step done"><span class="step-num">✓</span> Sepet</div>
+                <div class="step active"><span class="step-num">2</span> Ödeme Onayı</div>
+                <div class="step"><span class="step-num">3</span> Teslimat</div>
+            </div>
+            <a href="cart.html" style="font-weight: 800; font-size: 12px; color: var(--text-muted);">✖ İPTAL ET</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="payment-grid">
+            
+            <div class="payment-main">
+                <div class="payment-section">
+                    <div class="section-title">
+                        <i>💳</i>
+                        <h2>Kart Bilgileri</h2>
+                    </div>
+
+                    <div class="card-preview-box">
+                        <div class="card-chip"></div>
+                        <span class="card-num-prev" id="prevNumber">**** **** **** ****</span>
+                        <div class="card-footer-prev">
+                            <div>
+                                <span class="p-label">KART SAHİBİ</span>
+                                <span class="p-val" id="prevName">AD SOYAD</span>
+                            </div>
+                            <div>
+                                <span class="p-label">GEÇERLİLİK</span>
+                                <span class="p-val" id="prevExpiry">00/00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="paymentForm">
+                        <div class="input-group" style="margin-bottom: 25px;">
+                            <label>KART ÜZERİNDEKİ İSİM</label>
+                            <input type="text" id="cardName" placeholder="Örn: Ahmet Yılmaz" required oninput="syncCard()">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 25px;">
+                            <label>KART NUMARASI</label>
+                            <input type="text" id="cardNum" placeholder="0000 0000 0000 0000" maxlength="19" required oninput="syncCard()">
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>SON KULLANMA</label>
+                                <input type="text" id="cardExp" placeholder="AA/YY" maxlength="5" required oninput="syncCard()">
+                            </div>
+                            <div class="input-group">
+                                <label>CVV / CVC2</label>
+                                <input type="password" placeholder="***" maxlength="3" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="payment-section">
+                    <div class="section-title">
+                        <i>📧</i>
+                        <h2>İletişim Bilgileri</h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>E-POSTA ADRESİ</label>
+                            <input type="email" placeholder="ornek@mail.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>TELEFON NUMARASI</label>
+                            <input type="tel" placeholder="05XX XXX XX XX" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="payment-sidebar">
+                <div class="order-summary-sidebar">
+                    <div class="summary-title">Sipariş Özeti</div>
+                    
+                    <div class="summary-list">
+                        <div class="mini-product"><span>1x Valorant 2850 VP</span> <strong>445.00 TL</strong></div>
+                        <div class="mini-product"><span>2x LoL 400 RP</span> <strong>240.00 TL</strong></div>
+                        <div class="mini-product"><span>1x Steam 50 TL Kod</span> <strong>50.00 TL</strong></div>
+                    </div>
+
+                    <div class="totals-box">
+                        <div class="total-row"><span>Ara Toplam</span> <span>735.00 TL</span></div>
+                        <div class="total-row"><span>KDV (%20)</span> <span>147.00 TL</span></div>
+                        <div class="total-row" style="color:var(--success)"><span>İndirim (Kupon)</span> <span>-20.00 TL</span></div>
+                        
+                        <div class="total-row grand-total">
+                            <span>TOPLAM</span>
+                            <span id="finalPrice">862.00 TL</span>
+                        </div>
+                    </div>
+
+                    <label class="agreement-box">
+                        <input type="checkbox" required>
+                        <span>Mesafeli Satış Sözleşmesini ve Ön Bilgilendirme Formunu okudum, onaylıyorum.</span>
+                    </label>
+
+                    <button class="btn-pay-now" onclick="processPayment()">
+                        🔒 GÜVENLİ ÖDE
+                    </button>
+
+                    <p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 15px;">
+                        Ödemeniz 3D Secure altyapısı ile korunmaktadır.
+                    </p>
+                </div>
+
+                <div class="security-footer">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" height="15">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" height="25">
+                    <img src="https://www.troyodeme.com/assets/images/troy-logo.svg" height="20">
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="success-card">
+            <div style="font-size: 80px; margin-bottom: 20px;">✅</div>
+            <h2 style="font-family: 'Poppins'; font-size: 30px; margin-bottom: 15px;">Ödeme Başarılı!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Siparişiniz onaylandı. E-pin kodlarınız saniyeler içinde "Siparişlerim" sayfasında görünecektir.</p>
+            <button class="btn-pay-now" onclick="window.location.href='orders.html'">SİPARİŞLERİME GİT</button>
+        </div>
+    </div>
+
+    <script>
+        // CANLI KART SENKRONİZASYONU
+        function syncCard() {
+            const name = document.getElementById('cardName').value || "AD SOYAD";
+            const num = document.getElementById('cardNum').value || "**** **** **** ****";
+            const exp = document.getElementById('cardExp').value || "00/00";
+
+            document.getElementById('prevName').innerText = name.toUpperCase();
+            document.getElementById('prevNumber').innerText = num;
+            document.getElementById('prevExpiry').innerText = exp;
+        }
+
+        // KART NO FORMATLAMA (Her 4 hanede boşluk)
+        document.getElementById('cardNum').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        // SON KULLANMA FORMATLAMA (AA/YY)
+        document.getElementById('cardExp').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/[^\d]/g, '');
+            if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+            e.target.value = v;
+        });
+
+        // ÖDEME İŞLEMİ SİMÜLASYONU
+        function processPayment() {
+            const btn = document.querySelector('.btn-pay-now');
+            const check = document.querySelector('input[type="checkbox"]').checked;
+
+            if(!check) {
+                alert("Lütfen sözleşmeyi onaylayın.");
+                return;
+            }
+
+            btn.innerHTML = "İŞLENİYOR...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                document.getElementById('successModal').style.display = 'flex';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şifremi Unuttum | Turkpin Güvenli Erişim</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] GLOBAL TASARIM --- */
+        :root {
+            --primary: #ff6a70;
+            --secondary: #1a1a1a;
+            --bg-auth: #f0f2f5;
+            --white: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --border: #e1e4e8;
+            --radius: 20px;
+            --shadow: 0 20px 60px rgba(0,0,0,0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-auth); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+
+        /* --- [2] KURTARMA KARTI --- */
+        .forgot-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        .forgot-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            animation: cardFadeIn 0.8s ease;
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-area { margin-bottom: 30px; }
+        .logo-area img { height: 45px; margin: 0 auto; }
+
+        .forgot-icon {
+            width: 80px;
+            height: 80px;
+            background: #fff5f5;
+            color: var(--primary);
+            font-size: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            border: 2px dashed var(--primary);
+        }
+
+        h1 { font-family: 'Poppins'; font-size: 26px; margin-bottom: 15px; color: var(--secondary); }
+        p { color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 30px; }
+
+        /* --- [3] FORM TASARIMI --- */
+        .form-group {
+            text-align: left;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .input-wrapper { position: relative; }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            padding-left: 50px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            font-size: 15px;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 10px 20px rgba(255, 106, 112, 0.08);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .btn-recover {
+            width: 100%;
+            background: var(--secondary);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-top: 10px;
+        }
+
+        .btn-recover:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 106, 112, 0.3);
+        }
+
+        .back-to-login {
+            display: inline-block;
+            margin-top: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .back-to-login:hover { color: var(--primary); }
+
+        /* --- [4] BAŞARI EKRANI (JS İLE TETİKLENİR) --- */
+        .success-state {
+            display: none;
+            animation: zoomIn 0.5s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .check-icon {
+            width: 70px;
+            height: 70px;
+            background: #2ecc71;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        /* Arka Plan Süsleri */
+        .bg-shapes div {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary);
+            opacity: 0.05;
+            z-index: -1;
+        }
+
+        .shape-1 { width: 400px; height: 400px; top: -100px; left: -200px; }
+        .shape-2 { width: 300px; height: 300px; bottom: -100px; right: -150px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-shapes">
+        <div class="shape-1"></div>
+        <div class="shape-2"></div>
+    </div>
+
+    <div class="forgot-container">
+        
+        <div class="forgot-card" id="recoveryCard">
+            <div class="logo-area">
+                <img src="assets/img/türkpinlogo.png" alt="Turkpin">
+            </div>
+
+            <div class="forgot-icon">🔑</div>
+
+            <h1>Şifremi Unuttum</h1>
+            <p>Endişelenmeyin! Kayıtlı e-posta adresinizi yazın, size şifrenizi sıfırlamanız için güvenli bir bağlantı gönderelim.</p>
+
+            <form id="forgotForm" onsubmit="handleRecovery(event)">
+                <div class="form-group">
+                    <label>E-Posta Adresiniz</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="userEmail" placeholder="ornek@mail.com" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-recover" id="submitBtn">BAĞLANTIYI GÖNDER</button>
+            </form>
+
+            <a href="login.html" class="back-to-login">← Giriş Sayfasına Dön</a>
+        </div>
+
+        <div class="forgot-card success-state" id="successState">
+            <div class="check-icon">✓</div>
+            <h1>E-posta Gönderildi!</h1>
+            <p id="successInfo">Şifre sıfırlama talimatlarını içeren bir e-posta başarıyla gönderildi. Lütfen gelen kutunuzu (ve spam klasörünü) kontrol edin.</p>
+            
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 25px;">
+                <small style="color:#999">E-posta gelmedi mi?</small><br>
+                <a href="#" onclick="location.reload()" style="color: var(--primary); font-weight: 700; font-size: 13px;">Tekrar Gönder</a>
+            </div>
+
+            <button class="btn-recover" onclick="window.location.href='login.html'">GİRİŞE DÖN</button>
+        </div>
+
+    </div>
+
+    <script>
+        // FORM GÖNDERİM SİMÜLASYONU
+        function handleRecovery(event) {
+            event.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const email = document.getElementById('userEmail').value;
+            const recoveryCard = document.getElementById('recoveryCard');
+            const successState = document.getElementById('successState');
+            const successInfo = document.getElementById('successInfo');
+
+            // Butonu yükleniyor yap
+            btn.innerHTML = "İŞLENİYOR...";
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            // 2 saniye bekle (API isteği simülasyonu)
+            setTimeout(() => {
+                recoveryCard.style.display = 'none';
+                successState.style.display = 'block';
+                successInfo.innerHTML = `<b>${email}</b> adresine şifre sıfırlama bağlantısı gönderildi. Lütfen gelen kutunuzu kontrol edin.`;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

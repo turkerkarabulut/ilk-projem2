@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayfa Bulunamadı | Turkpin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .error-page {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+        .error-code {
+            font-size: 120px;
+            font-weight: 800;
+            color: #ff6a70;
+            line-height: 1;
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+        .error-text h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        .error-text p {
+            color: #777;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        .error-actions {
+            display: flex;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-grid">
+            <div class="logo-area">
+                <a href="index.html">
+                    <img src="assets/img/türkpinlogo.png" alt="Turkpin Logo" class="main-logo">
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="balance.html" class="nav-link">BAKİYE YÜKLE</a></li>
+                    <li><a href="orders.html" class="nav-link">SİPARİŞLERİM</a></li>
+                    <li><a href="support.html" class="nav-link">DESTEK</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="error-page">
+            <div class="error-code">404</div>
+            <div class="error-text">
+                <h1>Hoppala! Yolunu mu kaybettin?</h1>
+                <p>Aradığın sayfa taşınmış, silinmiş veya hiç var olmamış olabilir. Endişelenme, seni ana sayfaya geri götürebiliriz.</p>
+            </div>
+            <div class="error-actions">
+                <a href="index.html" class="btn btn-register" style="padding: 15px 40px; font-size: 16px;">Ana Sayfaya Dön</a>
+                <a href="support.html" class="btn btn-login" style="padding: 15px 40px; font-size: 16px;">Destek Al</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Turkpin - Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

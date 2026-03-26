@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanım Koşulları | Turkpin Yasal Bilgilendirme</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] GLOBAL TASARIM SİSTEMİ --- */
+        :root {
+            --primary: #ff6a70;
+            --primary-soft: #fff5f5;
+            --secondary: #1e293b;
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-xl: 30px;
+            --radius-md: 15px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-dark); line-height: 1.8; }
+        a { text-decoration: none; color: var(--primary); font-weight: 700; }
+
+        .container { width: 1200px; max-width: 95%; margin: 0 auto; }
+
+        /* --- [2] HEADER ALANI --- */
+        .terms-header {
+            background: var(--white);
+            padding: 50px 0;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .logo img { height: 45px; margin-bottom: 25px; }
+        .terms-header h1 { font-family: 'Poppins'; font-size: 38px; font-weight: 800; color: var(--secondary); letter-spacing: -1px; }
+        .update-info { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 10px; }
+
+        /* --- [3] ANA İÇERİK YAPISI --- */
+        .terms-wrapper {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 50px;
+            padding-bottom: 100px;
+        }
+
+        /* Sol Navigasyon (Sticky) */
+        .terms-nav {
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+            background: var(--white);
+            padding: 35px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .terms-nav h4 { margin-bottom: 25px; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); border-bottom: 2px solid var(--primary-soft); padding-bottom: 10px; }
+        .terms-nav ul { list-style: none; }
+        .terms-nav ul li { margin-bottom: 18px; }
+        .terms-nav ul li a { color: var(--text-dark); font-size: 14px; transition: var(--transition); display: block; font-weight: 600; }
+        .terms-nav ul li a:hover { color: var(--primary); padding-left: 8px; }
+
+        /* Sağ Metin Alanı */
+        .terms-content {
+            background: var(--white);
+            padding: 60px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .terms-section { margin-bottom: 60px; }
+        .terms-section h2 { 
+            font-family: 'Poppins'; 
+            font-size: 26px; 
+            margin-bottom: 25px; 
+            color: var(--secondary); 
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .terms-section h2 span {
+            background: var(--primary); color: white; width: 35px; height: 35px; 
+            border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px;
+        }
+
+        .terms-section p { margin-bottom: 20px; font-size: 15px; color: #475569; }
+        
+        /* Uyarı Kutuları */
+        .warning-box {
+            background: #fff8f8;
+            border: 2px dashed #ff6a70;
+            padding: 30px;
+            border-radius: var(--radius-md);
+            margin: 35px 0;
+            font-size: 14px;
+            color: #b91c1c;
+            font-weight: 600;
+        }
+
+        .legal-list { margin-left: 20px; margin-bottom: 25px; }
+        .legal-list li { margin-bottom: 12px; font-size: 15px; color: #475569; list-style-type: decimal; font-weight: 500; }
+
+        /* --- [4] FOOTER VE AKSİYONLAR --- */
+        .terms-footer {
+            text-align: center;
+            padding: 50px 0;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-print {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-print:hover { background: var(--primary); transform: translateY(-3px); }
+
+        /* Mobil Ayarlar */
+        @media (max-width: 992px) {
+            .terms-wrapper { grid-template-columns: 1fr; }
+            .terms-nav { display: none; }
+            .terms-content { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="terms-header">
+        <div class="container">
+            <div class="logo"><a href="index.html"><img src="assets/img/türkpinlogo.png" alt="Turkpin"></a></div>
+            <h1>Kullanım Koşulları</h1>
+            <p class="update-info">Yürürlük Tarihi: 21 Mart 2026</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="terms-wrapper">
+            
+            <aside class="terms-nav">
+                <h4>Sözleşme İçeriği</h4>
+                <ul>
+                    <li><a href="#taraflar">1. Taraflar</a></li>
+                    <li><a href="#hizmet-kapsami">2. Hizmet Kapsamı</a></li>
+                    <li><a href="#uyelik-sartlari">3. Üyelik Şartları</a></li>
+                    <li><a href="#odeme-ve-teslimat">4. Ödeme ve Teslimat</a></li>
+                    <li><a href="#iptal-ve-iade">5. İptal ve İade Şartları</a></li>
+                    <li><a href="#sorumluluklar">6. Sorumluluk Reddi</a></li>
+                    <li><a href="#uyusmazliklar">7. Yetkili Mahkemeler</a></li>
+                </ul>
+            </aside>
+
+            <article class="terms-content">
+                
+                <section class="terms-section" id="taraflar">
+                    <h2><span>1</span> Taraflar</h2>
+                    <p>İşbu Kullanıcı Sözleşmesi, Turkpin Dijital Hizmetler Ltd. Şti. (Bundan sonra "Turkpin" olarak anılacaktır) ile www.turkpin.com adresinden hizmet alan kullanıcı (Bundan sonra "Kullanıcı" olarak anılacaktır) arasında elektronik ortamda onaylandığı anda yürürlüğe girmiştir.</p>
+                </section>
+
+                <section class="terms-section" id="uyelik-sartlari">
+                    <h2><span>2</span> Üyelik ve Kullanım Şartları</h2>
+                    <p>Siteye üye olan veya üye olmadan alışveriş yapan her kullanıcı aşağıdaki maddeleri peşinen kabul etmiş sayılır:</p>
+                    <ul class="legal-list">
+                        <li>Kullanıcı, siteye kayıt olurken verdiği bilgilerin doğru ve eksiksiz olduğunu taahhüt eder.</li>
+                        <li>Turkpin üzerinden 18 yaşından küçüklerin alışveriş yapması ebeveyn gözetiminde olmalıdır.</li>
+                        <li>Hesap güvenliği tamamen kullanıcının sorumluluğundadır; şifre paylaşımı sonucu oluşacak zararlardan Turkpin sorumlu tutulamaz.</li>
+                    </ul>
+                </section>
+
+                <div class="warning-box">
+                    🚨 <b>DİKKAT:</b> Turkpin üzerinden satın alınan dijital kodlar (E-pin, Cüzdan Kodu, Oyun Keyleri) "Anında Teslim Edilen Dijital İçerik" kapsamında olduğu için, ürünün kullanıcıya iletilmesinden sonra iadesi yasal olarak mümkün değildir.
+                </div>
+
+                <section class="terms-section" id="odeme-ve-teslimat">
+                    <h2><span>3</span> Ödeme ve Teslimat Prosedürü</h2>
+                    <p>Ödemeler Kredi Kartı, Havale/EFT ve Mobil Ödeme kanalları ile yapılır. Havale işlemlerinde "Açıklama" kısmına Üye No yazılmayan işlemlerin onay süresi 24 saate kadar uzayabilir.</p>
+                    <ul class="legal-list">
+                        <li>Kredi kartı ödemeleri 3D Secure onayından sonra anında bakiyeye yansır.</li>
+                        <li>E-pin kodları, ödeme onaylandıktan sonra saniyeler içinde "Siparişlerim" ekranına düşer.</li>
+                        <li>Sistemden kaynaklı teknik arızalarda teslimat süresi en fazla 12 iş saatidir.</li>
+                    </ul>
+                </section>
+
+                <section class="terms-section" id="iptal-ve-iade">
+                    <h2><span>4</span> İptal ve İade Politikası</h2>
+                    <p>6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca:</p>
+                    <ul class="legal-list">
+                        <li>Tek kullanımlık E-pin kodları, hediye kartları ve dijital lisanslar iade edilemez.</li>
+                        <li>Yanlış oyun veya yanlış tutarda alınan kodların sorumluluğu kullanıcıya aittir.</li>
+                        <li>Fiziksel ürün gönderimlerinde (Eğer varsa) 14 günlük cayma hakkı saklıdır.</li>
+                    </ul>
+                </section>
+
+                <section class="terms-section" id="sorumluluklar">
+                    <h2><span>5</span> Fikri Mülkiyet ve Haklar</h2>
+                    <p>Site içerisinde yer alan tüm logo, tasarım, oyun görselleri ve yazılım altyapısı Turkpin'e veya ilgili oyun yapımcılarına aittir. İzinsiz kullanımı halinde yasal yollara başvurulacaktır.</p>
+                </section>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn-print" onclick="window.print()">🖨️ BU SAYFAYI YAZDIR</button>
+                    <p style="margin-top: 20px; font-size: 13px;"><a href="index.html">Sözleşmeyi Okudum, Ana Sayfaya Dön ➔</a></p>
+                </div>
+
+            </article>
+        </div>
+    </main>
+
+    <footer class="terms-footer">
+        <div class="container">
+            <p style="font-size: 13px; color: var(--text-muted);">© 2026 Turkpin. Tüm hakları saklıdır. Bu sözleşme Türkiye Cumhuriyeti yasalarına tabidir.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll ve Aktif Link Takibi
+        document.querySelectorAll('.terms-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                window.scrollTo({
+                    top: target.offsetTop - 30,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

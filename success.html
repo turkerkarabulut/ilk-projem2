@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipariş Başarılı | Turkpin İyi Oyunlar Diler!</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] SUCCESS THEME VARIABLES --- */
+        :root {
+            --primary: #ff6a70;
+            --secondary: #1e293b;
+            --success: #10b981;
+            --bg-page: #f0f4f8;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-xl: 35px;
+            --radius-md: 18px;
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- [2] BASE & ANIMATIONS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-page); 
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes checkPop {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- [3] KONFETİ PARÇALARI --- */
+        .confetti {
+            position: fixed; width: 10px; height: 10px; background: var(--primary);
+            top: -10px; z-index: 0; animation: confetti 3s linear infinite;
+        }
+
+        /* --- [4] BAŞARI KARTI --- */
+        .success-container {
+            width: 100%;
+            max-width: 650px;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .success-card {
+            background: var(--white);
+            padding: 60px 50px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .success-icon {
+            width: 100px; height: 100px; background: var(--success); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 50px; margin: 0 auto 30px;
+            animation: checkPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        .success-card h1 { font-family: 'Poppins'; font-size: 34px; margin-bottom: 15px; color: var(--secondary); }
+        .success-card p { color: var(--text-muted); font-size: 16px; margin-bottom: 40px; line-height: 1.6; }
+
+        /* Sipariş Detay Kutusu */
+        .order-summary-box {
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+            border: 1px dashed var(--border);
+        }
+
+        .summary-header { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px; }
+        .summary-header span { font-weight: 800; font-size: 13px; color: var(--text-muted); text-transform: uppercase; }
+
+        .order-info-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; font-weight: 700; }
+        .order-info-row small { font-weight: 400; color: var(--text-muted); }
+
+        /* Kod Teslim Alanı */
+        .epin-delivery-area { margin-top: 30px; }
+        .epin-delivery-area h4 { font-size: 14px; margin-bottom: 15px; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+        .code-strip {
+            background: var(--secondary);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .code-strip span { font-family: 'Courier New', Courier, monospace; font-size: 20px; font-weight: 900; letter-spacing: 3px; color: var(--primary); }
+        .btn-copy-small { background: rgba(255,255,255,0.1); color: white; padding: 8px 15px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-copy-small:hover { background: var(--primary); border-color: var(--primary); }
+
+        /* Bonus Puan Bildirimi */
+        .bonus-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff9db;
+            color: #f59e0b;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 40px;
+            border: 1px solid #fff3bf;
+        }
+
+        /* Butonlar */
+        .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn-success-page {
+            padding: 18px; border-radius: 15px; font-weight: 800; font-size: 15px;
+            text-align: center; text-decoration: none;
+        }
+        .btn-main { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(255,106,112,0.3); }
+        .btn-outline { background: #f1f5f9; color: var(--secondary); }
+
+        .btn-success-page:hover { transform: translateY(-3px); opacity: 0.9; }
+
+        /* Toast */
+        #copyToast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: var(--secondary); color: white; padding: 15px 40px;
+            border-radius: 50px; font-weight: 700; display: none; z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="confetti-wrapper"></div>
+
+    <div class="success-container">
+        <div class="success-card">
+            
+            <div class="success-icon">✓</div>
+            
+            <h1>Ödeme Başarılı!</h1>
+            <p>Siparişiniz onaylandı ve dijital kodlarınız hazır. Keyifli oyunlar dileriz!</p>
+
+            <div class="bonus-pill">
+                <span>💎</span> Bu alışverişten 45 Turkpin Puan kazandınız!
+            </div>
+
+            <div class="order-summary-box">
+                <div class="summary-header">
+                    <span>Sipariş No: #TP-992831</span>
+                    <span>21 Mart 2026</span>
+                </div>
+                <div class="order-info-row">
+                    <small>Ürün:</small> <span>Valorant 2850 VP</span>
+                </div>
+                <div class="order-info-row">
+                    <small>Toplam Tutar:</small> <span>445.00 TL</span>
+                </div>
+                <div class="order-info-row">
+                    <small>Durum:</small> <span style="color:var(--success)">Teslim Edildi</span>
+                </div>
+
+                <div class="epin-delivery-area">
+                    <h4>E-pin Kodunuz:</h4>
+                    <div class="code-strip">
+                        <span id="epinCode">TR-VALO-9928-XK21</span>
+                        <button class="btn-copy-small" onclick="copySuccessCode()">KOPYALA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-btns">
+                <a href="index.html" class="btn-success-page btn-outline">Alışverişe Devam Et</a>
+                <a href="orders.html" class="btn-success-page btn-main">Siparişlerime Git</a>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px solid var(--border); padding-top: 25px;">
+                <img src="assets/img/türkpinlogo.png" alt="Turkpin" style="height: 35px; opacity: 0.5;">
+            </div>
+
+        </div>
+    </div>
+
+    <div id="copyToast">Kod Panoya Kopyalandı! 📋</div>
+
+    <script>
+        // Konfeti Oluşturucu
+        function createConfetti() {
+            const wrapper = document.getElementById('confetti-wrapper');
+            const colors = ['#ff6a70', '#10b981', '#3b82f6', '#f59e0b', '#ffffff'];
+            
+            for(let i = 0; i < 50; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDelay = Math.random() * 3 + 's';
+                conf.style.width = Math.random() * 8 + 5 + 'px';
+                conf.style.height = conf.style.width;
+                wrapper.appendChild(conf);
+            }
+        }
+
+        // Kopyalama Fonksiyonu
+        function copySuccessCode() {
+            const code = document.getElementById('epinCode').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 2500);
+            });
+        }
+
+        window.onload = createConfetti;
+    </script>
+</body>
+</html>

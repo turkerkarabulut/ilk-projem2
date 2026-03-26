@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap | Turkpin Güvenli Oyun Dünyası</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- [1] GLOBAL TASARIM --- */
+        :root {
+            --primary: #ff6a70;
+            --primary-glow: rgba(255, 106, 112, 0.4);
+            --secondary: #1a1a1a;
+            --white: #ffffff;
+            --bg-auth: #f0f2f5;
+            --text-dark: #2d3436;
+            --text-muted: #636e72;
+            --border: #e1e4e8;
+            --radius-auth: 24px;
+            --shadow-auth: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-auth);
+            background-image: radial-gradient(circle at 20% 20%, rgba(255, 106, 112, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(26, 26, 26, 0.05) 0%, transparent 40%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* --- [2] GİRİŞ KARTI (LOGIN CARD) --- */
+        .login-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .login-card {
+            background: var(--white);
+            padding: 60px 50px;
+            border-radius: var(--radius-auth);
+            box-shadow: var(--shadow-auth);
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-logo {
+            margin-bottom: 40px;
+        }
+
+        .login-logo img {
+            height: 50px;
+        }
+
+        .login-header h1 {
+            font-family: 'Poppins';
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .login-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* --- [3] FORM TASARIMI --- */
+        .form-group {
+            text-align: left;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            padding-left: 50px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            font-size: 15px;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* --- [4] EKSTRA LİNKLER --- */
+        .form-extra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .forgot-pass {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .forgot-pass:hover {
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--secondary);
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .btn-login:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .register-link {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .register-link a {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .register-link a:hover {
+            color: var(--primary);
+        }
+
+        /* --- [5] SOSYAL GİRİŞ --- */
+        .social-login {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: white;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Hata Mesajı */
+        #errorMsg {
+            background: #fff5f5;
+            color: #e74c3c;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px solid #ffe3e3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="assets/img/türkpinlogo.png" alt="Turkpin Logo">
+            </div>
+
+            <div class="login-header">
+                <h1>Tekrar Hoş Geldin!</h1>
+                <p>Oyun dünyasına kaldığın yerden devam etmek için bilgilerini gir.</p>
+            </div>
+
+            <div id="errorMsg">⚠️ E-posta veya şifre hatalı!</div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>E-Posta Adresiniz</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">📧</span>
+                        <input type="email" id="email" placeholder="ornek@mail.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Şifreniz</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <span class="toggle-pass" onclick="togglePassword()">GÖSTER</span>
+                    </div>
+                </div>
+
+                <div class="form-extra">
+                    <label class="remember-me">
+                        <input type="checkbox"> Beni Hatırla
+                    </label>
+                    <a href="forgot.html" class="forgot-pass">Şifremi Unuttum</a>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">GİRİŞ YAP ➔</button>
+            </form>
+
+            <div class="register-link">
+                Henüz bir hesabın yok mu? <a href="register.html">Hemen Kayıt Ol</a>
+            </div>
+
+            <div class="social-login">
+                <a href="#" class="social-btn">G</a>
+                <a href="#" class="social-btn" style="color: #1877F2;">f</a>
+                <a href="#" class="social-btn" style="color: #5865F2;">d</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Şifre Göster/Gizle Fonksiyonu
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.toggle-pass');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                toggleBtn.innerText = "GİZLE";
+            } else {
+                passInput.type = 'password';
+                toggleBtn.innerText = "GÖSTER";
+            }
+        }
+
+        // ARTIK HERKESİ İÇERİ ALAN GİRİŞ FONKSİYONU
+        function handleLogin(event) {
+            event.preventDefault(); // Sayfa yenilemesini durdur
+
+            const btn = document.getElementById('loginBtn');
+            const emailVal = document.getElementById('email').value;
+            const passVal = document.getElementById('password').value;
+
+            // Butonu "İşleniyor" moduna sok (Profesyonel görünüm)
+            btn.innerHTML = "GİRİŞ YAPILIYOR... ⏳";
+            btn.disabled = true;
+            btn.style.opacity = "0.6";
+
+            // 1.5 saniye simülasyon bekleme süresi
+            setTimeout(() => {
+                // GÜVENLİK DUVARINI KALDIRDIK: 
+                // Boş bırakmadığın sürece her giriş başarılı!
+                if (emailVal.length > 3 && passVal.length > 3) {
+
+                    // KULLANICIYI HAFIZAYA KAYDET (Diğer sayfalar görsün diye)
+                    const userData = {
+                        name: emailVal.split('@')[0].toUpperCase(), // Mailin başını isim yap
+                        email: emailVal,
+                        balance: 1250.00, // Başlangıç bakiyesi tanımla
+                        isLoggedIn: true
+                    };
+                    localStorage.setItem('userSession', JSON.stringify(userData));
+
+                    // BAŞARILI: Ana sayfaya yönlendir
+                    window.location.href = 'index.html';
+
+                } else {
+                    // Sadece çok kısa karakter girilirse hata ver
+                    alert("Lütfen geçerli bir e-posta ve şifre giriniz!");
+                    btn.innerHTML = "GİRİŞ YAP ➔";
+                    btn.disabled = false;
+                    btn.style.opacity = "1";
+                }
+            }, 1500);
+        }
+    </script>
+
+    <style>
+        /* Sarsma Animasyonu */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+    </style>
+</body>
+
+</html>

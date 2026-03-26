@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üye Ol | Turkpin Dünyasına Katıl</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] DEĞİŞKENLER & GLOBAL --- */
+        :root {
+            --primary: #ff6a70;
+            --primary-soft: #fff1f2;
+            --secondary: #1e293b;
+            --white: #ffffff;
+            --bg-auth: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --radius-auth: 30px;
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-auth);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* --- [2] KAYIT KARTI (REGISTER CARD) --- */
+        .register-container {
+            width: 100%;
+            max-width: 550px;
+            z-index: 10;
+        }
+
+        .register-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: var(--radius-auth);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .reg-logo { text-align: center; margin-bottom: 30px; }
+        .reg-logo img { height: 45px; }
+
+        .reg-header { text-align: center; margin-bottom: 40px; }
+        .reg-header h1 { font-family: 'Poppins'; font-size: 30px; color: var(--secondary); margin-bottom: 10px; }
+        .reg-header p { color: var(--text-muted); font-size: 14px; }
+
+        /* --- [3] FORM TASARIMI --- */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: 1 / -1; }
+
+        .form-group { margin-bottom: 22px; text-align: left; }
+        .form-group label { 
+            display: block; font-size: 13px; font-weight: 800; 
+            margin-bottom: 8px; color: var(--secondary); padding-left: 5px;
+        }
+
+        .input-box { position: relative; }
+        .input-box input {
+            width: 100%; padding: 15px 20px; border-radius: 12px;
+            border: 2px solid var(--border); font-size: 14px;
+            background: #fafafa; transition: var(--transition);
+        }
+
+        .input-box input:focus {
+            border-color: var(--primary); background: white;
+            box-shadow: 0 0 0 4px var(--primary-soft);
+        }
+
+        /* Şifre Güç Göstergesi */
+        .pass-strength {
+            height: 4px; background: #eee; border-radius: 10px;
+            margin-top: 10px; overflow: hidden; display: flex;
+        }
+        .strength-bar { width: 0%; height: 100%; transition: 0.5s; background: var(--primary); }
+
+        /* --- [4] SÖZLEŞMELER --- */
+        .agreements { margin: 25px 0; }
+        .check-item {
+            display: flex; gap: 12px; font-size: 12px; color: var(--text-muted);
+            margin-bottom: 12px; cursor: pointer; line-height: 1.5;
+        }
+        .check-item input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+        .check-item a { color: var(--primary); font-weight: 700; text-decoration: underline; }
+
+        /* --- [5] BUTONLAR --- */
+        .btn-register {
+            width: 100%; background: var(--secondary); color: white;
+            padding: 18px; border-radius: 15px; font-weight: 800;
+            font-size: 16px; margin-top: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-register:hover {
+            background: var(--primary); transform: translateY(-3px);
+            box-shadow: 0 15px 30px var(--primary-soft);
+        }
+
+        .login-foot { text-align: center; margin-top: 30px; font-size: 14px; color: var(--text-muted); }
+        .login-foot a { color: var(--secondary); font-weight: 800; text-decoration: none; }
+        .login-foot a:hover { color: var(--primary); }
+
+        /* Başarı Modalı */
+        #successCard {
+            display: none; text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+        }
+
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .success-icon {
+            width: 80px; height: 80px; background: var(--success); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 40px; margin: 0 auto 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        
+        <div class="register-card" id="mainRegCard">
+            <div class="reg-logo">
+                <img src="assets/img/türkpinlogo.png" alt="Turkpin Logo">
+            </div>
+
+            <div class="reg-header">
+                <h1>Yeni Hesap Oluştur</h1>
+                <p>Ücretsiz üye ol, indirimli fiyatlardan ve özel kampanyalardan hemen yararlan.</p>
+            </div>
+
+            <form id="regForm" onsubmit="handleRegister(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Adınız</label>
+                        <div class="input-box"><input type="text" placeholder="Örn: Ahmet" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Soyadınız</label>
+                        <div class="input-box"><input type="text" placeholder="Örn: Yılmaz" required></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>E-Posta Adresiniz</label>
+                        <div class="input-box"><input type="email" placeholder="ahmet@mail.com" required></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Telefon Numaranız</label>
+                        <div class="input-box"><input type="tel" placeholder="05XX XXX XX XX" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre Belirle</label>
+                        <div class="input-box">
+                            <input type="password" id="pass" placeholder="••••••••" oninput="checkStrength()" required>
+                        </div>
+                        <div class="pass-strength"><div class="strength-bar" id="strBar"></div></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre Tekrar</label>
+                        <div class="input-box"><input type="password" placeholder="••••••••" required></div>
+                    </div>
+                </div>
+
+                <div class="agreements">
+                    <label class="check-item">
+                        <input type="checkbox" required>
+                        <span><a href="privacy.html">Üyelik Sözleşmesi</a> ve <a href="privacy.html">KVKK Aydınlatma Metni</a>'ni okudum, onaylıyorum.</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>Kampanyalar ve indirimler hakkında ticari elektronik ileti almayı kabul ediyorum.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-register" id="regBtn">KAYIT OL ➔</button>
+            </form>
+
+            <div class="login-foot">
+                Zaten bir hesabın var mı? <a href="login.html">Giriş Yap</a>
+            </div>
+        </div>
+
+        <div class="register-card" id="successCard">
+            <div class="success-icon">✓</div>
+            <h1 style="font-family: 'Poppins'; margin-bottom: 15px;">Aramıza Hoş Geldin!</h1>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Üyeliğin başarıyla oluşturuldu. Şimdi giriş yaparak oyun dünyasının kapılarını aralayabilirsin.</p>
+            <button class="btn-register" onclick="window.location.href='login.html'">Hemen Giriş Yap</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Şifre Güç Kontrolü
+        function checkStrength() {
+            const pass = document.getElementById('pass').value;
+            const bar = document.getElementById('strBar');
+            let strength = 0;
+
+            if (pass.length > 5) strength += 33;
+            if (pass.match(/[A-Z]/)) strength += 33;
+            if (pass.match(/[0-9]/)) strength += 34;
+
+            bar.style.width = strength + "%";
+            
+            if(strength < 40) bar.style.background = "#ff4757";
+            else if(strength < 80) bar.style.background = "#f5a623";
+            else bar.style.background = "#10b981";
+        }
+
+        // Kayıt İşlemi Simülasyonu
+        function handleRegister(event) {
+            event.preventDefault();
+            const btn = document.getElementById('regBtn');
+            const mainCard = document.getElementById('mainRegCard');
+            const successCard = document.getElementById('successCard');
+
+            btn.innerHTML = "LÜTFEN BEKLEYİN...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                mainCard.style.display = 'none';
+                successCard.style.display = 'block';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

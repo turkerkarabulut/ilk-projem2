@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siparişlerim | Turkpin Sovereign</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --p: #ff6a70;
+            --s: #0f172a;
+            --bg: #f8fafc;
+            --border: #e2e8f0;
+            --acc: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR (Profile ile aynı kalsın ki bütünlük bozulmasın) */
+        .sidebar {
+            width: 320px;
+            background: #fff;
+            border-right: 1px solid var(--border);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100%;
+        }
+
+        .logo-area {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .nav-item {
+            padding: 18px 25px;
+            border-radius: 15px;
+            color: #64748b;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--s);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: var(--p);
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            margin-left: 320px;
+            padding: 60px 80px;
+        }
+
+        .header {
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        /* ORDERS TABLE */
+        .orders-container {
+            background: #fff;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #fcfdfe;
+            padding: 25px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 25px;
+            border-bottom: 1px solid #f8fafc;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .status-success {
+            background: #ecfdf5;
+            color: var(--acc);
+        }
+
+        .pin-code-box {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+            color: var(--s);
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pin-code-box:hover {
+            border-color: var(--p);
+            color: var(--p);
+        }
+
+        .btn-home {
+            background: var(--s);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <a href="index.html"><img src="https://via.placeholder.com/150x45?text=TURKPIN" alt="Logo"></a>
+        </div>
+        <nav>
+            <a href="profile.html" class="nav-item">👤 Profil Bilgileri</a>
+            <a href="orders.html" class="nav-item active">📦 Siparişlerim</a>
+            <a href="#" class="nav-item">💳 Bakiye Yükle</a>
+            <a href="index.html" class="nav-item"
+                style="margin-top: 50px; border: 1px solid #fee2e2; color: #ef4444;">🏠 Anasayfaya Dön</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <div>
+                <h1>Sipariş <span>Geçmişi</span></h1>
+                <p>Satın aldığın tüm mühimmatlar ve E-Pin kodları burada listelenir.</p>
+            </div>
+            <a href="index.html" class="btn-home">YENİ ÜRÜN AL ➔</a>
+        </div>
+
+        <div class="orders-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sipariş No</th>
+                        <th>Ürün Bilgisi</th>
+                        <th>Tarih</th>
+                        <th>Tutar</th>
+                        <th>E-PIN Kodu</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersList">
+                    <tr>
+                        <td>#TP-99284</td>
+                        <td>Valorant 5250 VP</td>
+                        <td>26.03.2026</td>
+                        <td>1.850,00 TL</td>
+                        <td><span class="pin-code-box" onclick="copyCode('TP-VAL-XXXX-XXXX')">TP-VAL-XXXX-XXXX</span>
+                        </td>
+                        <td><span class="status-badge status-success">Teslim Edildi</span></td>
+                    </tr>
+                    <tr>
+                        <td>#TP-99150</td>
+                        <td>Steam 1000 TL Kod</td>
+                        <td>24.03.2026</td>
+                        <td>1.000,00 TL</td>
+                        <td><span class="pin-code-box" onclick="copyCode('TP-STM-YYYY-YYYY')">TP-STM-YYYY-YYYY</span>
+                        </td>
+                        <td><span class="status-badge status-success">Teslim Edildi</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function copyCode(code) {
+            navigator.clipboard.writeText(code);
+            alert("Kod Panoya Kopyalandı: " + code);
+        }
+
+        // Eğer sepette bir şey alıp buraya yönlenseydik 
+        // burası dinamik olarak localStorage'dan veri çekebilirdi.
+        // Şimdilik tasarımın jilet gibi durması için statik bıraktım.
+    </script>
+</body>
+
+</html>

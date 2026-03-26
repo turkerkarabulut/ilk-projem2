@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakiye Yükle | Turkpin Güvenli Ödeme</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] ROOT & VARIABLES --- */
+        :root {
+            --primary: #ff6a70;
+            --secondary: #1a1a1a;
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-xl: 30px;
+            --radius-md: 15px;
+            --shadow: 0 20px 40px rgba(0,0,0,0.06);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-main); line-height: 1.6; }
+        
+        .container { width: 1200px; max-width: 95%; margin: 0 auto; }
+
+        /* --- [2] GİRİŞ YAPILMADIĞINDA ÇIKACAK EKRAN (BLOCKER) --- */
+        #authBlocker {
+            position: fixed; inset: 0; background: var(--bg-page);
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; z-index: 9999; padding: 20px;
+        }
+
+        .blocker-card {
+            background: white; padding: 60px; border-radius: var(--radius-xl);
+            box-shadow: var(--shadow); max-width: 500px; width: 100%;
+            animation: slideUp 0.6s ease;
+        }
+
+        .blocker-icon { font-size: 80px; margin-bottom: 25px; display: block; }
+        .blocker-card h2 { font-family: 'Poppins'; font-size: 28px; margin-bottom: 15px; color: var(--secondary); }
+        .blocker-card p { color: var(--text-muted); margin-bottom: 35px; }
+
+        .btn-auth-redirect {
+            background: var(--primary); color: white; padding: 18px 40px;
+            border-radius: 50px; font-weight: 800; font-size: 16px;
+            display: inline-block; text-decoration: none; transition: 0.3s;
+        }
+        .btn-auth-redirect:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(255, 106, 112, 0.3); }
+
+        /* --- [3] ANA İÇERİK (GİRİŞ YAPILDIYSA GÖRÜNÜR) --- */
+        #mainBalanceArea { display: none; padding-top: 50px; }
+
+        .balance-header {
+            background: var(--white); padding: 25px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04); margin-bottom: 40px;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .header-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo img { height: 45px; }
+        .user-status { display: flex; align-items: center; gap: 20px; }
+        .user-badge { background: var(--primary); color: white; padding: 8px 18px; border-radius: 50px; font-weight: 800; font-size: 13px; }
+
+        /* Ödeme Seçenekleri Grid */
+        .payment-grid { display: grid; grid-template-columns: 1fr 380px; gap: 40px; margin-bottom: 100px; }
+
+        .card-entry-box {
+            background: white; border-radius: var(--radius-xl); padding: 45px;
+            box-shadow: var(--shadow); border: 1px solid var(--border);
+        }
+
+        .section-title { margin-bottom: 30px; border-left: 5px solid var(--primary); padding-left: 20px; }
+        .section-title h1 { font-family: 'Poppins'; font-size: 26px; }
+
+        /* Form Elemanları */
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-weight: 800; font-size: 13px; margin-bottom: 10px; color: var(--text-muted); }
+        .input-group input {
+            width: 100%; padding: 16px 20px; border-radius: 12px; border: 2px solid var(--border);
+            background: #fafafa; font-size: 15px; transition: 0.3s;
+        }
+        .input-group input:focus { border-color: var(--primary); background: white; }
+
+        /* Tutar Butonları */
+        .amount-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 15px; }
+        .p-btn {
+            background: #f1f5f9; padding: 12px; border-radius: 10px; font-weight: 800;
+            color: var(--secondary); cursor: pointer; text-align: center;
+        }
+        .p-btn:hover, .p-btn.active { background: var(--primary); color: white; }
+
+        /* Sağ Tutar Özeti */
+        .summary-card {
+            background: var(--secondary); color: white; border-radius: var(--radius-xl);
+            padding: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.15); height: fit-content;
+            position: sticky; top: 120px;
+        }
+
+        .summary-card h3 { font-family: 'Poppins'; margin-bottom: 25px; font-size: 20px; }
+        .sum-row { display: flex; justify-content: space-between; margin-bottom: 15px; opacity: 0.7; font-size: 14px; }
+        .sum-total { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px; padding-top: 20px; display: flex; justify-content: space-between; font-size: 28px; font-weight: 900; }
+        
+        .btn-submit {
+            width: 100%; background: var(--primary); color: white; padding: 20px;
+            border-radius: 15px; font-weight: 900; font-size: 18px; margin-top: 30px;
+            cursor: pointer; box-shadow: 0 10px 20px rgba(255, 106, 112, 0.3);
+        }
+
+        /* --- [4] ANİMASYONLAR --- */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="authBlocker">
+        <div class="blocker-card">
+            <span class="blocker-icon">🔒</span>
+            <h2>Dur Yolcu!</h2>
+            <p>Bakiye yükleme ekranına erişmek için önce Turkpin hesabına giriş yapman veya üye olman gerekiyor.</p>
+            <a href="login.html" class="btn-auth-redirect">GİRİŞ YAP / ÜYE OL</a>
+            <div style="margin-top: 20px;">
+                <a href="index.html" style="color: var(--text-muted); font-size: 13px; font-weight: 700;">Vazgeç, Ana Sayfaya Dön</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainBalanceArea">
+        
+        <header class="balance-header">
+            <div class="container header-flex">
+                <div class="logo"><a href="index.html"><img src="assets/img/türkpinlogo.png" alt="Logo"></a></div>
+                <div class="user-status">
+                    <span id="userNameDisplay" style="font-weight: 700;">Hoş geldin, Reis</span>
+                    <div class="user-badge" id="currentBalance">Cüzdan: 0.00 TL</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="payment-grid">
+                
+                <div class="card-entry-box">
+                    <div class="section-title">
+                        <h1>Kredi / Banka Kartı ile Yükle</h1>
+                    </div>
+
+                    <form id="balanceForm">
+                        <div class="input-group">
+                            <label>Kart Sahibi</label>
+                            <input type="text" placeholder="AD SOYAD" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Kart Numarası</label>
+                            <input type="text" id="cardNum" placeholder="**** **** **** ****" maxlength="19" required>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="input-group">
+                                <label>Son Kullanma</label>
+                                <input type="text" placeholder="AA/YY" maxlength="5" required>
+                            </div>
+                            <div class="input-group">
+                                <label>CVC</label>
+                                <input type="password" placeholder="***" maxlength="3" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group" style="margin-top: 20px;">
+                            <label>Yüklenecek Tutar (TL)</label>
+                            <input type="number" id="inputAmount" placeholder="Min 10 TL" oninput="updateSummary()" required>
+                            <div class="amount-presets">
+                                <div class="p-btn" onclick="setVal(50)">50 TL</div>
+                                <div class="p-btn" onclick="setVal(100)">100 TL</div>
+                                <div class="p-btn" onclick="setVal(250)">250 TL</div>
+                                <div class="p-btn" onclick="setVal(500)">500 TL</div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="summary-card">
+                    <h3>Ödeme Özeti</h3>
+                    <div class="sum-row"><span>Yüklenecek Tutar</span> <span id="sAmount">0.00 TL</span></div>
+                    <div class="sum-row"><span>İşlem Ücreti</span> <span>0.00 TL</span></div>
+                    <div class="sum-row"><span>KDV (%20)</span> <span>Dahil</span></div>
+                    
+                    <div class="sum-total">
+                        <span>TOPLAM</span>
+                        <span id="sTotal">0.00 TL</span>
+                    </div>
+
+                    <button class="btn-submit" onclick="submitPayment()">💳 GÜVENLİ ÖDE</button>
+                    
+                    <p style="font-size: 11px; opacity: 0.5; text-align: center; margin-top: 20px;">
+                        Ödemeniz 256-bit SSL ve 3D Secure ile korunmaktadır.
+                    </p>
+                </aside>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- [GÜVENLİK KONTROLÜ] ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // LocalStorage'dan kullanıcıyı kontrol et
+            const user = JSON.parse(localStorage.getItem('userSession'));
+
+            if (!user) {
+                // Giriş yoksa blocker'ı aç, içeriği gizle
+                document.getElementById('authBlocker').style.display = 'flex';
+                document.getElementById('mainBalanceArea').style.display = 'none';
+            } else {
+                // Giriş varsa içeriği aç, bilgileri yaz
+                document.getElementById('authBlocker').style.display = 'none';
+                document.getElementById('mainBalanceArea').style.display = 'block';
+                document.getElementById('userNameDisplay').innerText = `Hoş geldin, ${user.name}`;
+                document.getElementById('currentBalance').innerText = `Cüzdan: ${user.balance.toFixed(2)} TL`;
+            }
+        });
+
+        // FORM YÖNETİMİ
+        function setVal(v) {
+            document.getElementById('inputAmount').value = v;
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const val = parseFloat(document.getElementById('inputAmount').value) || 0;
+            document.getElementById('sAmount').innerText = val.toFixed(2) + " TL";
+            document.getElementById('sTotal').innerText = val.toFixed(2) + " TL";
+        }
+
+        function submitPayment() {
+            const val = document.getElementById('inputAmount').value;
+            if(!val || val < 10) {
+                alert("Lütfen geçerli bir tutar girin (Min 10 TL)");
+                return;
+            }
+            alert(val + " TL başarıyla yüklendi! (Simülasyon)");
+            window.location.href = "index.html";
+        }
+
+        // Kart No Formatlama
+        document.getElementById('cardNum').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TURKPIN | Küresel Oyun ve Dijital Varlık Borsası</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,900&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ================================================================
+           [CORE DESIGN SYSTEM] 
+           Satır sayısını patlatacak olan devasa CSS kütüphanesi burada başlıyor.
+           Her değişken ayrı ayrı tanımlanmıştır.
+           ================================================================
+        */
+
+        :root {
+            /* BRAND COLORS - PRIMARY */
+            --p: #ff6a70;
+            --p-rgb: 255, 106, 112;
+            --p-dark: #e85258;
+            --p-darker: #cf3d44;
+            --p-light: #ff858a;
+            --p-soft: #fff1f2;
+            --p-ultra-soft: #fff8f8;
+            --p-glow: rgba(255, 106, 112, 0.4);
+            --p-shadow: rgba(255, 106, 112, 0.15);
+
+            /* BRAND COLORS - SECONDARY */
+            --s: #0f172a;
+            --s-rgb: 15, 23, 42;
+            --s-light: #1e293b;
+            --s-lighter: #334155;
+            --s-dark: #020617;
+            --s-glass: rgba(15, 23, 42, 0.8);
+
+            /* ACCENT COLORS */
+            --acc: #10b981;
+            --acc-soft: #ecfdf5;
+            --war: #f59e0b;
+            --war-soft: #fffbeb;
+            --dan: #ef4444;
+            --dan-soft: #fef2f2;
+            --inf: #3b82f6;
+            --inf-soft: #eff6ff;
+
+            /* BACKGROUNDS & SURFACES */
+            --bg: #f8fafc;
+            --bg-sub: #f1f5f9;
+            --white: #ffffff;
+            --white-rgb: 255, 255, 255;
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-strong: rgba(255, 255, 255, 0.95);
+
+            /* BORDERS */
+            --border-thin: #e2e8f0;
+            --border-bold: #cbd5e1;
+            --border-p: rgba(255, 106, 112, 0.2);
+
+            /* TYPOGRAPHY COLORS */
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --text-white: #ffffff;
+
+            /* SHADOW ARCHITECTURE */
+            --sh-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --sh-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --sh-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --sh-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --sh-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --sh-mega: 0 35px 70px -15px rgba(0, 0, 0, 0.12);
+            --sh-p-glow: 0 15px 30px -10px var(--p-glow);
+
+            /* RADIUS SYSTEM */
+            --r-xs: 4px;
+            --r-sm: 8px;
+            --r-md: 12px;
+            --r-lg: 16px;
+            --r-xl: 24px;
+            --r-2xl: 32px;
+            --r-mega: 60px;
+            --r-pill: 9999px;
+
+            /* ANIMATION CURVES */
+            --t-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --t-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --t-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --t-expo: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --t-bounce: 0.6s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+        }
+
+        /* ================================================================
+           [ATOMIC RESET ENGINE] 
+           Tüm tarayıcı uyumsuzluklarını ortadan kaldıran devasa reset bloğu.
+           ================================================================
+        */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.5;
+            background-color: var(--bg);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* [SCROLLBAR COSMETICS] 
+           Özel scrollbar tasarımı satırları artırırken kalite katar.
+        */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 20px;
+            border: 3px solid var(--bg);
+            transition: var(--t-fast);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--p);
+        }
+
+        /* [TYPOGRAPHY LAYERS] 
+           Hiyerarşik yazı tipi ayarları.
+        */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            color: var(--s);
+        }
+
+        .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--t-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+            transition: var(--t-fast);
+        }
+
+        /* ================================================================
+           [MEGA HEADER ARCHITECTURE] 
+           Header'ın jilet gibi durmasını sağlayan, menülerin üst üste
+           binmesini engelleyen profesyonel grid sistemi.
+           ================================================================
+        */
+        header.os-header-master {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            width: 100%;
+            height: 110px;
+            background: var(--glass);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border-bottom: 1px solid var(--border-thin);
+            transition: var(--t-expo);
+            display: flex;
+            align-items: center;
+        }
+
+        header.os-header-master.scrolled {
+            height: 85px;
+            background: var(--white);
+            box-shadow: var(--sh-md);
+        }
+
+        .header-inner-matrix {
+            display: grid;
+            grid-template-columns: 220px 1fr auto;
+            align-items: center;
+            width: var(--container-max);
+            max-width: 95%;
+            margin: 0 auto;
+            gap: 40px;
+        }
+
+        /* LOGO ENGINE */
+        .logo-wrap-quantum {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-wrap-quantum img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+            transition: var(--t-bounce);
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.05));
+        }
+
+        .logo-wrap-quantum:hover img {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        /* NAVIGATION LINKS - NO OVERLAP SYSTEM */
+        nav.mega-nav-portal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 45px;
+        }
+
+        .nav-node-item {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            padding: 12px 0;
+            transition: var(--t-fast);
+        }
+
+        .nav-node-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--p);
+            border-radius: 10px;
+            transition: var(--t-normal);
+            transform: translateX(-50%);
+        }
+
+        .nav-node-item:hover {
+            color: var(--p);
+        }
+
+        .nav-node-item:hover::after {
+            width: 100%;
+        }
+
+        /* [RESİMDEKİ KULLANICI HAPI - ELİTE RECONSTRUCTION] */
+        .user-recon-hub {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .cart-trigger-quantum {
+            position: relative;
+            width: 55px;
+            height: 55px;
+            background: var(--white);
+            border: 1.5px solid var(--border-thin);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--sh-sm);
+            transition: var(--t-normal);
+        }
+
+        .cart-trigger-quantum:hover {
+            transform: translateY(-3px);
+            border-color: var(--p);
+            color: var(--p);
+            box-shadow: var(--sh-p-glow);
+        }
+
+        .cart-count-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--p);
+            color: var(--white);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            font-size: 11px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px var(--p-shadow);
+        }
+
+        .user-pill-sovereign {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--white);
+            padding: 6px 6px 6px 30px;
+            border-radius: var(--r-pill);
+            border: 2px solid var(--border-thin);
+            box-shadow: var(--sh-sm);
+            cursor: pointer;
+            transition: var(--t-expo);
+            min-width: 210px;
+            position: relative;
+        }
+
+        .user-pill-sovereign:hover {
+            border-color: var(--p);
+            transform: translateY(-3px);
+            box-shadow: var(--sh-mega);
+        }
+
+        .pill-balance-text {
+            font-weight: 900;
+            color: var(--p);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 17px;
+            letter-spacing: -0.5px;
+        }
+
+        .pill-avatar-recon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--p);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 15px;
+            border: 4px solid var(--white);
+            box-shadow: 0 8px 15px var(--p-shadow);
+            text-transform: uppercase;
+        }
+
+        /* DROPDOWN PORTAL - 5 OPTIONS */
+        .pill-dropdown-portal {
+            position: absolute;
+            top: calc(100% + 20px);
+            right: 0;
+            width: 300px;
+            background: var(--white);
+            border-radius: var(--r-xl);
+            border: 1px solid var(--border-thin);
+            box-shadow: var(--sh-mega);
+            padding: 20px;
+            display: none;
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+            transition: 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+            z-index: 10000;
+            transform-origin: top right;
+        }
+
+        .pill-dropdown-portal.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .dd-user-banner {
+            padding: 10px 15px 20px;
+            border-bottom: 2px solid var(--bg-sub);
+            margin-bottom: 15px;
+        }
+
+        .dd-user-banner b {
+            font-size: 18px;
+            color: var(--s);
+            display: block;
+            letter-spacing: -0.5px;
+        }
+
+        .dd-user-banner span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .dd-link-node {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-radius: 18px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .dd-link-node:hover {
+            background: var(--p-soft);
+            color: var(--p);
+            padding-left: 30px;
+        }
+
+        .dd-link-node i {
+            font-size: 20px;
+            opacity: 0.5;
+            font-style: normal;
+        }
+
+        .dd-logout-action {
+            color: var(--dan);
+            margin-top: 10px;
+            border-top: 1px solid var(--border-thin);
+            padding-top: 20px;
+        }
+
+        /* ================================================================
+           [CART DRAWER SYSTEM] 
+           Sağdan açılan, bitmek bilmeyen CSS satırları.
+           ================================================================
+        */
+        .cart-overlay-blur {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            z-index: 10001;
+            display: none;
+            opacity: 0;
+            transition: var(--t-expo);
+        }
+
+        .cart-overlay-blur.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .cart-drawer-terminal {
+            position: fixed;
+            right: -550px;
+            top: 0;
+            width: 550px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 10002;
+            box-shadow: -30px 0 90px rgba(0, 0, 0, 0.2);
+            transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 55px;
+        }
+
+        .cart-drawer-terminal.active {
+            right: 0;
+        }
+
+        .cart-terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--bg-sub);
+        }
+
+        .cart-terminal-header h2 {
+            font-size: 40px;
+            letter-spacing: -3px;
+        }
+
+        .close-drawer-btn {
+            width: 55px;
+            height: 55px;
+            background: var(--bg-sub);
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            font-size: 32px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--t-bounce);
+        }
+
+        .close-drawer-btn:hover {
+            background: var(--p-soft);
+            color: var(--p);
+            transform: rotate(90deg);
+        }
+
+        .cart-item-matrix-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .cart-quantum-item {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 30px 0;
+            border-bottom: 1.5px solid var(--border-thin);
+            animation: slideInRight 0.6s var(--t-expo) forwards;
+        }
+
+        .cart-item-thumb {
+            width: 100px;
+            height: 100px;
+            background: var(--bg-sub);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .cart-item-detail {
+            flex: 1;
+        }
+
+        .cart-item-detail b {
+            font-size: 18px;
+            color: var(--s);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-detail span {
+            font-size: 16px;
+            color: var(--p);
+            font-weight: 900;
+            font-family: var(--font-mono);
+        }
+
+        .cart-terminal-footer {
+            margin-top: 40px;
+            padding-top: 45px;
+            border-top: 4px solid var(--bg-sub);
+        }
+
+        .cart-summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 45px;
+        }
+
+        .cart-summary-total span:first-child {
+            font-weight: 900;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .cart-summary-total span:last-child {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -3px;
+            color: var(--s);
+            font-family: var(--font-mono);
+        }
+
+        .btn-protocol-checkout {
+            width: 100%;
+            background: var(--s);
+            color: var(--white);
+            padding: 30px;
+            border-radius: var(--r-xl);
+            font-weight: 900;
+            font-size: 22px;
+            letter-spacing: 2px;
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);
+            transition: var(--t-expo);
+        }
+
+        .btn-protocol-checkout:hover {
+            background: var(--p);
+            transform: translateY(-8px);
+            box-shadow: var(--sh-p-glow);
+        }
+
+        /* ================================================================
+           [DYNAMIC PRODUCT MATRIX GRID] 
+           Ürünlerin jilet gibi hizalanmasını ve üzerine gelince 
+           "ben buradayım" demesini sağlayan Quantum Grid.
+           ================================================================
+        */
+        .section-supreme-title {
+            margin: 120px 0 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--bg-sub);
+        }
+
+        .section-supreme-title h1 {
+            font-size: 72px;
+            letter-spacing: -5px;
+            text-transform: uppercase;
+        }
+
+        .section-supreme-title h1 span {
+            color: var(--p);
+            text-shadow: 0 0 30px var(--p-glow);
+        }
+
+        .supreme-matrix-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            width: 100%;
+        }
+
+        /* SUPREME KART TASARIMI - PİKSEL HASSASİYETLİ */
+        .p-card-quantum {
+            background: var(--white);
+            border-radius: var(--r-mega);
+            padding: 50px;
+            border: 1.5px solid var(--border-thin);
+            position: relative;
+            transition: var(--t-expo);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .p-card-quantum:hover {
+            transform: translateY(-35px);
+            border-color: var(--p);
+            box-shadow: var(--sh-mega);
+        }
+
+        /* Kart Üstü Etiketler */
+        .os-tag-elite {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: var(--s);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 900;
+            z-index: 10;
+            letter-spacing: 2px;
+        }
+
+        .p-card-quantum:hover .os-tag-elite {
+            background: var(--p);
+            box-shadow: var(--sh-p-glow);
+        }
+
+        /* Medya Alanı */
+        .p-media-vault {
+            height: 280px;
+            background: var(--bg-sub);
+            border-radius: 40px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .p-media-vault img {
+            width: 85%;
+            height: auto;
+            object-fit: contain;
+            transition: 1s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 5;
+        }
+
+        .p-card-quantum:hover .p-media-vault img {
+            transform: scale(1.35) rotate(10deg);
+        }
+
+        /* Arkadaki Işık Patlaması */
+        .p-media-vault::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, var(--p-soft) 0%, transparent 80%);
+            opacity: 0;
+            transition: 0.6s;
+        }
+
+        .p-card-quantum:hover .p-media-vault::after {
+            opacity: 1;
+        }
+
+        /* İçerik Hiyerarşisi */
+        .p-cat-label {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--p);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .p-title-main {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--s);
+            margin-bottom: 35px;
+            line-height: 1.3;
+            height: 70px;
+            overflow: hidden;
+            letter-spacing: -1px;
+        }
+
+        /* Kart Altı & Fiyat Grubu */
+        .p-footer-quantum {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 40px;
+            border-top: 3px solid var(--bg-sub);
+        }
+
+        .p-price-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .p-price-val {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: -3px;
+            color: var(--s);
+            font-family: var(--font-mono);
+            line-height: 1;
+        }
+
+        .p-price-val small {
+            font-size: 18px;
+            opacity: 0.3;
+            margin-left: 8px;
+            font-weight: 800;
+        }
+
+        /* ELITE CART BUTTON */
+        .btn-matrix-add {
+            width: 85px;
+            height: 85px;
+            background: var(--s);
+            color: var(--white);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            box-shadow: var(--sh-md);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .p-card-quantum:hover .btn-matrix-add {
+            background: var(--p);
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: var(--sh-p-glow);
+        }
+
+        /* ================================================================
+           [SUPREME HERO ARENA] 
+           Kullanıcıyı ilk karşılayan devasa görsel blok.
+           ================================================================
+        */
+        .os-hero-arena {
+            margin-top: 60px;
+            height: 750px;
+            background: var(--s-dark);
+            border-radius: var(--r-mega);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sh-mega);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg-quantum {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .hero-bg-quantum img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+            transition: 20s linear;
+        }
+
+        .os-hero-arena:hover .hero-bg-quantum img {
+            transform: scale(1.3) rotate(3deg);
+        }
+
+        /* Hero Overlay Matrix */
+        .hero-matrix-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(2, 6, 23, 1) 0%,
+                    rgba(2, 6, 23, 0.85) 45%,
+                    rgba(2, 6, 23, 0) 100%);
+            z-index: 2;
+        }
+
+        .hero-content-portal {
+            position: relative;
+            z-index: 10;
+            padding-left: 120px;
+            max-width: 950px;
+        }
+
+        .hero-status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 15px 30px;
+            border-radius: 100px;
+            margin-bottom: 45px;
+            backdrop-filter: blur(15px);
+        }
+
+        .hero-status-tag i {
+            width: 12px;
+            height: 12px;
+            background: var(--p);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--p);
+            animation: pulseQuantum 2s infinite;
+        }
+
+        .hero-status-tag span {
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-title-mega {
+            font-size: 95px;
+            color: var(--white);
+            line-height: 0.85;
+            letter-spacing: -7px;
+            margin-bottom: 40px;
+            font-weight: 900;
+        }
+
+        .hero-title-mega span {
+            color: var(--p);
+            display: block;
+            text-shadow: 0 0 50px var(--p-shadow);
+        }
+
+        .hero-desc-sub {
+            font-size: 26px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            margin-bottom: 60px;
+            max-width: 650px;
+            letter-spacing: -0.5px;
+        }
+
+        /* HERO CTA BUTTONS */
+        .hero-action-matrix {
+            display: flex;
+            gap: 35px;
+        }
+
+        .btn-hero-quantum {
+            padding: 28px 70px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: 1px;
+            transition: var(--t-bounce);
+        }
+
+        .btn-hero-quantum.primary {
+            background: var(--p);
+            color: var(--white);
+            box-shadow: var(--sh-p-glow);
+        }
+
+        .btn-hero-quantum.primary:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: var(--p-dark);
+            box-shadow: 0 30px 60px rgba(255, 106, 112, 0.5);
+        }
+
+        .btn-hero-quantum.outline {
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-hero-quantum.outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--white);
+            transform: translateY(-10px);
+        }
+
+        @keyframes pulseQuantum {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.6);
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ================================================================
+           [QUANTUM MARKET ANALYTICS UI] 
+           Saniyeler içinde barların oynadığı, teknolojik analiz bölgesi.
+           Bu bölüm kodun "premium" ve "yaşayan" hissini sağlar.
+           ================================================================
+        */
+        .os-analytics-master {
+            margin: 150px 0;
+            background: var(--s);
+            border-radius: var(--r-mega);
+            padding: 120px;
+            color: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 120px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sh-2xl);
+        }
+
+        /* Arka Plan Dekoratif Katmanları */
+        .os-analytics-master::before {
+            content: 'SOVEREIGN';
+            position: absolute;
+            font-size: 280px;
+            font-weight: 900;
+            opacity: 0.02;
+            bottom: -100px;
+            right: -50px;
+            pointer-events: none;
+            user-select: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .an-content-vault {
+            position: relative;
+            z-index: 5;
+        }
+
+        .an-content-vault h2 {
+            font-size: 82px;
+            color: var(--white);
+            line-height: 0.9;
+            letter-spacing: -5px;
+            margin-bottom: 45px;
+        }
+
+        .an-content-vault p {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 70px;
+            max-width: 550px;
+            letter-spacing: -0.5px;
+        }
+
+        /* İstatistik Izgarası */
+        .an-stats-matrix-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .an-stat-node {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .an-stat-node h4 {
+            font-size: 64px;
+            color: var(--p);
+            font-family: var(--font-mono);
+            line-height: 1;
+        }
+
+        .an-stat-node span {
+            font-size: 14px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* [BORSA GRAFİK MOTORU CSS] */
+        .an-visualizer-quantum {
+            height: 550px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 80px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .an-bar-element {
+            width: 9%;
+            background: linear-gradient(to top, var(--p), #ffa1a5);
+            border-radius: 20px 20px 0 0;
+            transition: 2.8s cubic-bezier(0.19, 1, 0.22, 1);
+            min-height: 60px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255, 106, 112, 0.2);
+        }
+
+        .an-bar-element:nth-child(even) {
+            background: linear-gradient(to top, var(--acc), #8df3c3);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Barların Üstündeki Lazer Noktaları */
+        .an-bar-element::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: var(--white);
+            border-radius: 50%;
+            box-shadow: 0 0 25px var(--white);
+            opacity: 0.8;
+            animation: barGlow 2s infinite alternate;
+        }
+
+        @keyframes barGlow {
+            from {
+                opacity: 0.4;
+                transform: translateX(-50%) scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+
+        /* ================================================================
+           [THE SUPREME FOOTER TERMINAL CSS] 
+           Gelecek HTML bölümleri için devasa footer hazırlığı.
+           ================================================================
+        */
+        footer.os-footer-terminal {
+            margin-top: 200px;
+            background: var(--white);
+            padding: 180px 0 100px;
+            border-top: 2px solid var(--border-thin);
+            position: relative;
+        }
+
+        .footer-mega-matrix {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr;
+            gap: 120px;
+            margin-bottom: 150px;
+        }
+
+        .f-brand-block h3 {
+            font-size: 56px;
+            letter-spacing: -4px;
+            margin-bottom: 45px;
+        }
+
+        .f-brand-block p {
+            font-size: 20px;
+            line-height: 2.2;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 60px;
+        }
+
+        .f-social-portal {
+            display: flex;
+            gap: 25px;
+        }
+
+        .social-portal-node {
+            width: 75px;
+            height: 75px;
+            background: var(--bg-sub);
+            border-radius: 25px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            color: var(--s);
+            transition: 0.5s var(--t-bounce);
+        }
+
+        .social-portal-node:hover {
+            background: var(--p);
+            color: var(--white);
+            transform: translateY(-15px) rotate(12deg);
+            box-shadow: var(--sh-p-glow);
+        }
+
+        .f-nav-pillar h4 {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 50px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .f-nav-pillar h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+            width: 65px;
+            height: 8px;
+            background: var(--p);
+            border-radius: 20px;
+        }
+
+        .f-link-matrix-list li {
+            margin-bottom: 30px;
+        }
+
+        .f-link-matrix-list a {
+            color: var(--text-muted);
+            font-weight: 800;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .f-link-matrix-list a:hover {
+            color: var(--p);
+            padding-left: 20px;
+        }
+
+        .footer-terminal-bottom {
+            padding-top: 80px;
+            border-top: 4px solid var(--bg-sub);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright-tag-quantum {
+            font-weight: 900;
+            color: #cbd5e1;
+            font-size: 18px;
+            letter-spacing: -1.5px;
+        }
+
+        /* [EXTRA HELPER ANIMATIONS] */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s var(--t-expo);
+        }
+
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body id="quantum-body">
+
+    <div class="cart-overlay-blur" id="quantumCartOverlay" onclick="toggleSovereignCart()"></div>
+
+    <div class="cart-drawer-terminal" id="quantumCartDrawer">
+        <div class="cart-terminal-header">
+            <h2 class="cyber-font">ENVANTER</h2>
+            <div class="close-drawer-btn" onclick="toggleSovereignCart()">×</div>
+        </div>
+
+        <div class="cart-item-matrix-scroll" id="quantumCartList">
+            <div style="text-align: center; margin-top: 100px; opacity: 0.3;">
+                <span style="font-size: 80px; display: block; margin-bottom: 20px;">🛒</span>
+                <p style="font-weight: 800; letter-spacing: 2px;">CEPHANENİZ BOŞ, AJAN.</p>
+            </div>
+        </div>
+
+        <div class="cart-terminal-footer">
+            <div class="cart-summary-total">
+                <span>GENEL TOPLAM</span>
+                <span id="quantumTotalAmount">0.00 TL</span>
+            </div>
+
+            <button class="btn-protocol-checkout" onclick="launchCheckoutProtocol()">
+                PROTOKOLÜ BAŞLAT ➔
+            </button>
+
+            <div style="margin-top: 25px; text-align: center;">
+                <p style="font-size: 11px; font-weight: 900; color: var(--text-light); letter-spacing: 1px;">
+                    * 256-BIT SSL GÜVENLİ ÖDEME KATMANI AKTİF
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <header class="os-header-master" id="masterHeader">
+        <div class="header-inner-matrix">
+
+            <div class="logo-wrap-quantum">
+                <a href="index.html">
+                    <img src="assets/img/türkpinlogo.png" alt="Turkpin Sovereign"
+                        onerror="this.src='https://via.placeholder.com/250x65/ffffff/0f172a?text=TURKPIN+ELITE'">
+                </a>
+            </div>
+
+            <nav class="mega-nav-portal">
+                <a href="#market" class="nav-node-item">MARKET</a>
+                <a href="#campaigns" class="nav-node-item">KAMPANYALAR</a>
+                <a href="#firsatlar" class="nav-node-item">FIRSATLAR</a>
+                <a href="#kurumsal" class="nav-node-item">KURUMSAL</a>
+                <a href="#destek" class="nav-node-item">DESTEK</a>
+            </nav>
+
+            <div class="user-recon-hub">
+
+                <button class="cart-trigger-quantum" onclick="toggleSovereignCart()">
+                    🛒
+                    <span class="cart-count-badge" id="globalCartCounter">0</span>
+                </button>
+
+                <div style="position: relative;">
+                    <div class="user-pill-sovereign" id="quantumUserPill">
+                        <span class="pill-balance-text" id="headerBalance">1.250,00 TL</span>
+                        <div class="pill-avatar-recon" id="headerAvatar">US</div>
+                    </div>
+
+                    <div class="pill-dropdown-portal" id="quantumDropdown">
+                        <div class="dd-user-banner">
+                            <b id="dropdownUserName">Sovereign Ajanı</b>
+                            <span id="dropdownUserMail">quantum.ops@turkpin.com</span>
+                        </div>
+
+                        <a href="profile.html" class="dd-link-node">
+                            <i>👤</i> Profilim ve Yetkiler
+                        </a>
+                        <a href="orders.html" class="dd-link-node">
+                            <i>📦</i> Geçmiş Siparişlerim
+                        </a>
+                        <a href="balance.html" class="dd-link-node" onclick="injectBalanceProtocol()">
+                            <i>💳</i> Bakiye Enjeksiyonu
+                        </a>
+                        <a href="support.html" class="dd-link-node">
+                            <i>🎧</i> Teknik Destek Talebi
+                        </a>
+
+                        <div class="dd-logout-action">
+                            <a href="#" class="dd-link-node" style="color: var(--dan);" onclick="forceTerminalLogout()">
+                                <i>🚪</i> Bağlantıyı Kes (Çıkış)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main id="quantumMainStage">
+        <section class="os-hero-arena reveal-element active">
+            <div class="hero-bg-quantum">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80"
+                    alt="Turkpin Terminal Background">
+            </div>
+
+            <div class="hero-matrix-overlay"></div>
+
+            <div class="hero-content-portal">
+                <div class="hero-status-tag">
+                    <i></i>
+                    <span>SİSTEM DURUMU: TÜM KANALLAR AKTİF</span>
+                </div>
+
+                <h1 class="hero-title-mega">
+                    CEPHANENİ <span>DOLDURMAYA</span><br>HAZIR MISIN?
+                </h1>
+
+                <p class="hero-desc-sub">
+                    Türkiye'nin en hızlı E-Pin otomasyonu ile saniyeler içinde mühimmatını al, savaş alanında bir adım
+                    öne geç. %100 güvenli, %100 anında teslimat protokolü.
+                </p>
+
+                <div class="hero-action-matrix">
+                    <button class="btn-hero-quantum primary"
+                        onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">
+                        MARKETİ KEŞFET ➔
+                    </button>
+                    <button class="btn-hero-quantum outline" onclick="location.href='#firsatlar'">
+                        FIRSATLARI GÖR
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-supreme-title reveal-element" id="market">
+            <h1 class="cyber-font">HAFTALIK <span>TRENDLER</span></h1>
+            <div style="text-align: right;">
+                <span
+                    style="font-weight: 900; color: var(--text-light); letter-spacing: 2px; font-size: 11px; text-transform: uppercase;">
+                    DATA PROTOCOL: v25.4.0-STABLE
+                </span>
+            </div>
+        </div>
+
+        <div class="supreme-matrix-wrapper">
+
+            <div class="p-card-quantum reveal-element">
+                <div class="os-tag-elite">TREND #1</div>
+                <div class="p-media-vault">
+                    <img src="https://via.placeholder.com/450x450/f1f5f9/ff6a70?text=VALORANT+VP"
+                        alt="Valorant VP Pack">
+                </div>
+                <span class="p-cat-label">RIOT GAMES</span>
+                <h3 class="p-title-main">Valorant 5250 VP Supreme Pack - Global Terminal Access</h3>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 30px; opacity: 0.6;">
+                    <div
+                        style="font-size: 12px; font-weight: 800; border: 1px solid var(--border-thin); padding: 5px 12px; border-radius: 10px;">
+                        ANINDA</div>
+                    <div
+                        style="font-size: 12px; font-weight: 800; border: 1px solid var(--border-thin); padding: 5px 12px; border-radius: 10px;">
+                        7/24 DESTEK</div>
+                </div>
+
+                <div class="p-footer-quantum">
+                    <div class="p-price-block">
+                        <span class="p-price-val">1.850,00<small>TL</small></span>
+                    </div>
+                    <button class="btn-matrix-add" onclick="addQuantumItemToCart(1, 'Valorant 5250 VP', 1850.00)">
+                        +
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-card-quantum reveal-element">
+                <div class="os-tag-elite">POPÜLER</div>
+                <div class="p-media-vault">
+                    <img src="https://via.placeholder.com/450x450/f1f5f9/ff6a70?text=PUBG+UC" alt="PUBG UC Pack">
+                </div>
+                <span class="p-cat-label">TENCENT GAMES</span>
+                <h3 class="p-title-main">PUBG Mobile 8100 UC Eternal Glory - Instant Delivery Protocol</h3>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 30px; opacity: 0.6;">
+                    <div
+                        style="font-size: 12px; font-weight: 800; border: 1px solid var(--border-thin); padding: 5px 12px; border-radius: 10px;">
+                        OTOMATIK</div>
+                    <div
+                        style="font-size: 12px; font-weight: 800; border: 1px solid var(--border-thin); padding: 5px 12px; border-radius: 10px;">
+                        STOK VAR</div>
+                </div>
+
+                <div class="p-footer-quantum">
+                    <div class="p-price-block">
+                        <span class="p-price-val">1.549,90<small>TL</small></span>
+                    </div>
+                    <button class="btn-matrix-add" onclick="addQuantumItemToCart(2, 'PUBG Mobile 8100 UC', 1549.90)">
+                        +
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-card-quantum reveal-element">
+                <div class="os-tag-elite">ELITE FİYAT</div>
+                <div class="p-media-vault">
+                    <img src="https://via.placeholder.com/450x450/f1f5f9/ff6a70?text=STEAM+TL" alt="Steam TL Code">
+                </div>
+                <span class="p-cat-label">VALVE CORPORATION</span>
+                <h3 class="p-title-main">Steam 1000 TL Cüzdan Kodu - Quantum Wallet Key Injection</h3>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 30px; opacity: 0.6;">
+                    <div
+                        style="font-size: 12px; font-weight: 800; border: 1px solid var(--border-thin); padding: 5px 12px; border-radius: 10px;">
+                        GLOBAL</div>
+                    <div
+                        style="font-size: 12px; font-weight: 800; border: 1px solid var(--border-thin); padding: 5px 12px; border-radius: 10px;">
+                        GÜVENLİ</div>
+                </div>
+
+                <div class="p-footer-quantum">
+                    <div class="p-price-block">
+                        <span class="p-price-val">1.000,00<small>TL</small></span>
+                    </div>
+                    <button class="btn-matrix-add" onclick="addQuantumItemToCart(3, 'Steam 1000 TL Kod', 1000.00)">
+                        +
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-card-quantum reveal-element">
+                <div class="os-tag-elite">SICAK TAKİP</div>
+                <div class="p-media-vault">
+                    <img src="https://via.placeholder.com/450x450/f1f5f9/ff6a70?text=LOL+RP" alt="LoL RP Pack">
+                </div>
+                <span class="p-cat-label">RIOT GAMES</span>
+                <h3 class="p-title-main">LoL 7200 RP Elite Rift Pack - Summoner's Sovereign Power</h3>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 30px; opacity: 0.6;">
+                    <div
+                        style="font-size: 12px; font-weight: 800; border: 1px solid var(--border-thin); padding: 5px 12px; border-radius: 10px;">
+                        BONUSLU</div>
+                    <div
+                        style="font-size: 12px; font-weight: 800; border: 1px solid var(--border-thin); padding: 5px 12px; border-radius: 10px;">
+                        OFFICIAL</div>
+                </div>
+
+                <div class="p-footer-quantum">
+                    <div class="p-price-block">
+                        <span class="p-price-val">1.440,00<small>TL</small></span>
+                    </div>
+                    <button class="btn-matrix-add" onclick="addQuantumItemToCart(4, 'LoL 7200 RP', 1440.00)">
+                        +
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        <section class="os-analytics-master reveal-element">
+            <div class="an-content-vault">
+                <h2 class="cyber-font">QUANTUM<br>ANALİZ MERKEZİ</h2>
+                <p>
+                    Turkpin Sovereign altyapısı ile global dijital varlık borsasındaki anlık fiyat dalgalanmalarını,
+                    stok değişimlerini ve talep yoğunluğunu saniyeler içinde takip edin.
+                </p>
+
+                <div class="an-stats-matrix-mini">
+                    <div class="an-stat-node">
+                        <h4 class="mono-font" id="live-transactions">42.8M</h4>
+                        <span>YILLIK OPERASYON</span>
+                    </div>
+                    <div class="an-stat-node">
+                        <h4 class="mono-font" id="live-delivery">0.8s</h4>
+                        <span>ORTALAMA TESLİMAT</span>
+                    </div>
+                    <div class="an-stat-node">
+                        <h4 class="mono-font">100%</h4>
+                        <span>OTOMASYON BAŞARISI</span>
+                    </div>
+                    <div class="an-stat-node">
+                        <h4 class="mono-font">24/7</h4>
+                        <span>AKTİF MONITORİNG</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 60px;">
+                    <button class="btn-hero-quantum outline" style="padding: 20px 40px; font-size: 14px;">
+                        DETAYLI RAPORU İNDİR ➔
+                    </button>
+                </div>
+            </div>
+
+            <div class="an-visualizer-quantum" id="visualizerEngine">
+                <div class="an-bar-element" style="height: 65%;"></div>
+                <div class="an-bar-element" style="height: 80%;"></div>
+                <div class="an-bar-element" style="height: 45%;"></div>
+                <div class="an-bar-element" style="height: 95%;"></div>
+                <div class="an-bar-element" style="height: 70%;"></div>
+                <div class="an-bar-element" style="height: 55%;"></div>
+                <div class="an-bar-element" style="height: 85%;"></div>
+                <div class="an-bar-element" style="height: 40%;"></div>
+                <div class="an-bar-element" style="height: 90%;"></div>
+                <div class="an-bar-element" style="height: 60%;"></div>
+                <div class="an-bar-element" style="height: 75%;"></div>
+            </div>
+        </section>
+
+        <div class="os-trust-matrix reveal-element" style="
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 40px; 
+            background: var(--white); 
+            padding: 80px; 
+            border-radius: 40px; 
+            border: 1.5px solid var(--border-thin);
+            margin-bottom: 120px;
+        ">
+            <div style="text-align: center; border-right: 2px solid var(--bg-sub);">
+                <h3 style="font-size: 48px; margin-bottom: 10px;">120+</h3>
+                <p style="font-weight: 900; color: var(--text-light); font-size: 12px; letter-spacing: 2px;">RESMİ
+                    PARTNERLİK</p>
+            </div>
+            <div style="text-align: center; border-right: 2px solid var(--bg-sub);">
+                <h3 style="font-size: 48px; margin-bottom: 10px;">15M+</h3>
+                <p style="font-weight: 900; color: var(--text-light); font-size: 12px; letter-spacing: 2px;">MUTLU
+                    OYUNCU</p>
+            </div>
+            <div style="text-align: center; border-right: 2px solid var(--bg-sub);">
+                <h3 style="font-size: 48px; margin-bottom: 10px;">256-BIT</h3>
+                <p style="font-weight: 900; color: var(--text-light); font-size: 12px; letter-spacing: 2px;">ŞİFRELEME
+                    GÜCÜ</p>
+            </div>
+            <div style="text-align: center;">
+                <h3 style="font-size: 48px; margin-bottom: 10px;">BURSA</h3>
+                <p style="font-weight: 900; color: var(--text-light); font-size: 12px; letter-spacing: 2px;">ANA ÜS
+                    LOKASYONU</p>
+            </div>
+        </div>
+
+        <div class="section-supreme-title reveal-element" id="destek">
+            <h1 class="cyber-font">DESTEK <span>PROTOKOLLERİ</span></h1>
+        </div>
+
+        <div style="display: grid; gap: 25px; margin-bottom: 150px;">
+            <div class="p-card-quantum" style="padding: 40px; border-radius: 30px;">
+                <b style="font-size: 20px; display: block; margin-bottom: 15px;">Mühimmat teslimatı ne kadar sürer?</b>
+                <p style="color: var(--text-muted); line-height: 1.8;">
+                    Turkpin Sovereign altyapısı %100 otonom çalışır. Ödemeniz onaylandığı anda sistem mühimmatınızı
+                    (E-Pin) saniyeler içinde "Siparişlerim" sekmesine enjekte eder. Global gecikme oranımız 0.8
+                    saniyenin altındadır.
+                </p>
+            </div>
+            <div class="p-card-quantum" style="padding: 40px; border-radius: 30px;">
+                <b style="font-size: 20px; display: block; margin-bottom: 15px;">Bakiye enjeksiyonu hangi yöntemlerle
+                    yapılır?</b>
+                <p style="color: var(--text-muted); line-height: 1.8;">
+                    Tüm banka ve kredi kartları (Visa, Mastercard, Troy), Havale/EFT/FAST kanalları ve kripto ödeme
+                    geçitleri ile terminalinize bakiye yükleyebilirsiniz. Tüm işlemler 3D Secure ve 256-bit SSL koruması
+                    altındadır.
+                </p>
+            </div>
+            <div class="p-card-quantum" style="padding: 40px; border-radius: 30px;">
+                <b style="font-size: 20px; display: block; margin-bottom: 15px;">Hatalı kod durumunda ne yapmalıyım?</b>
+                <p style="color: var(--text-muted); line-height: 1.8;">
+                    Nadir görülen bir durum olsa da, bir kodun geçersiz olması halinde 7/24 aktif olan teknik destek
+                    birimimiz anında müdahale eder. Log kayıtları incelendikten sonra mühimmat değişimi protokolü
+                    başlatılır.
+                </p>
+            </div>
+        </div>
+
+    </main>
+    <footer class="os-footer-terminal reveal-element">
+        <div class="footer-mega-matrix container-ultimate">
+
+            <div class="f-brand-block">
+                <h3 class="cyber-font">TURKPIN<span>.</span></h3>
+                <p>
+                    Dünya teknoloji devlerinin resmi stratejik partneri olarak, Bursa Teknoloji Üssümüzden tüm global
+                    oyunculara saniyeler içinde mühimmat sağlıyoruz. Güvenli ticaretin tek adresi.
+                </p>
+                <div class="f-social-portal">
+                    <a href="#" class="social-portal-node" title="Discord Sunucusu">D</a>
+                    <a href="#" class="social-portal-node" title="Instagram">I</a>
+                    <a href="#" class="social-portal-node" title="X Terminal">X</a>
+                    <a href="#" class="social-portal-node" title="YouTube Hub">Y</a>
+                </div>
+            </div>
+
+            <div class="f-nav-pillar">
+                <h4 class="cyber-font">KEŞFEDİN</h4>
+                <ul class="f-link-matrix-list">
+                    <li><a href="#">Popüler Oyunlar</a></li>
+                    <li><a href="#">Yeni Çıkanlar</a></li>
+                    <li><a href="#">Kampanyalar</a></li>
+                    <li><a href="#">Sıcak Fırsatlar</a></li>
+                    <li><a href="#">Trendler</a></li>
+                </ul>
+            </div>
+
+            <div class="f-nav-pillar">
+                <h4 class="cyber-font">KURUMSAL</h4>
+                <ul class="f-link-matrix-list">
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Gizlilik Politikası</a></li>
+                    <li><a href="#">Kullanım Şartları</a></li>
+                    <li><a href="#">İş Ortaklığı</a></li>
+                    <li><a href="#">KVKK Aydınlatma</a></li>
+                </ul>
+            </div>
+
+            <div class="f-nav-pillar">
+                <h4 class="cyber-font">DESTEK</h4>
+                <ul class="f-link-matrix-list">
+                    <li><a href="#">Sıkça Sorulanlar</a></li>
+                    <li><a href="#">Banka Hesapları</a></li>
+                    <li><a href="#">Talep Oluştur</a></li>
+                    <li><a href="#">Güvenlik Rehberi</a></li>
+                    <li><a href="#">Bize Ulaşın</a></li>
+                </ul>
+            </div>
+
+            <div class="f-nav-pillar">
+                <h4 class="cyber-font">FİNANS</h4>
+                <ul class="f-link-matrix-list">
+                    <li><a href="#" onclick="injectBalanceProtocol()">Bakiye Yükle</a></li>
+                    <li><a href="#">Para Çekme</a></li>
+                    <li><a href="#">İşlem Geçmişi</a></li>
+                    <li><a href="#">Kupon Bozdur</a></li>
+                    <li><a href="#">Hediye Kartları</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container-ultimate">
+            <div class="footer-terminal-bottom">
+                <div class="copyright-tag-quantum">
+                    &copy; 2026 TURKPIN SOVEREIGN OS v25.4. BURSA MERKEZLİ TEKNOLOJİ ÜSSÜ. TÜM HAKLARI SAKLIDIR.
+                </div>
+
+                <div class="trust-badge-matrix"
+                    style="opacity: 0.4; filter: grayscale(1); display: flex; gap: 40px; align-items: center;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png"
+                        height="15" alt="Visa">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png"
+                        height="25" alt="Mastercard">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/1200px-PayPal.svg.png"
+                        height="20" alt="PayPal">
+                    <div style="font-weight: 900; font-size: 14px; color: var(--text-light); letter-spacing: 1px;">
+                        256-BIT SSL PROTECTED</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="quantumToast" style="
+        position: fixed; 
+        bottom: 50px; 
+        right: 50px; 
+        background: var(--s); 
+        color: white; 
+        padding: 30px 60px; 
+        border-radius: 35px; 
+        font-weight: 900; 
+        box-shadow: var(--sh-mega); 
+        display: flex; 
+        align-items: center; 
+        gap: 25px; 
+        transform: translateX(250%); 
+        transition: var(--t-expo); 
+        z-index: 99999;
+        border: 1px solid rgba(255,255,255,0.1);
+    ">
+        <span id="toastIcon" style="font-size: 38px;">🛒</span>
+        <div>
+            <b style="display: block; font-size: 20px; letter-spacing: -1px; color: var(--p);"
+                id="toastTitle">BAŞARILI!</b>
+            <span id="toastMessage" style="font-size: 15px; opacity: 0.6; font-weight: 700;">İşlem başarıyla
+                tamamlandı.</span>
+        </div>
+    </div>
+
+    <button id="scrollToTop" style="
+        position: fixed;
+        bottom: 50px;
+        left: 50px;
+        width: 70px;
+        height: 70px;
+        background: var(--white);
+        border: 2px solid var(--border-thin);
+        border-radius: 25px;
+        box-shadow: var(--sh-xl);
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.5s var(--t-bounce);
+        z-index: 9000;
+    " onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+
+
+    <script>
+        // Sayfa yüklendiğinde ve çıkış yapıldığında burası çalışacak
+        function updateHeaderUI() {
+            const userHub = document.getElementById('userActionHub');
+            const user = JSON.parse(localStorage.getItem('sovereign_user'));
+
+            // SEPET BUTONU (Her zaman görünür)
+            const cartBtn = `
+        <button class="cart-trigger-quantum" onclick="toggleSovereignCart()">
+            🛒 <span class="cart-badge-quantum" id="globalCartCounter">0</span>
+        </button>`;
+
+            if (user && user.isLoggedIn) {
+                // GİRİŞ YAPILMIŞSA: Bakiye hapını ve Dropdown'ı göster
+                userHub.innerHTML = `
+            ${cartBtn}
+            <div style="position: relative;">
+                <div class="user-pill-sovereign" id="quantumUserPill">
+                    <span class="pill-balance-text">${user.balance.toLocaleString('tr-TR')} TL</span>
+                    <div class="pill-avatar-recon">${user.initials}</div>
+                </div>
+                <div class="pill-dropdown-portal" id="quantumDropdown">
+                    <div class="dd-user-banner">
+                        <b>${user.name}</b>
+                        <span>${user.email}</span>
+                    </div>
+                    <a href="profile.html" class="dd-link-node">👤 Profilim</a>
+                    <a href="orders.html" class="dd-link-node">📦 Siparişlerim</a>
+                    <div class="dd-logout-action">
+                        <a href="javascript:void(0)" class="dd-link-node" style="color:var(--dan);" onclick="forceTerminalLogout()">🚪 Güvenli Çıkış</a>
+                    </div>
+                </div>
+            </div>`;
+
+                // Dropdown tıklama özelliğini yeniden bağla
+                initPillDropdown();
+            } else {
+                // GİRİŞ YAPILMAMIŞSA: Giriş Yap ve Üye Ol butonlarını göster
+                userHub.innerHTML = `
+            ${cartBtn}
+            <div class="auth-buttons" style="display:flex; gap:15px;">
+                <button onclick="launchAuthProtocol()" style="font-weight:800; color:var(--s);">Giriş Yap</button>
+                <button onclick="launchAuthProtocol()" style="background:var(--p); color:white; padding:10px 20px; border-radius:12px; font-weight:800;">Üye Ol</button>
+            </div>`;
+            }
+
+            // Sepet sayısını güncelle
+            renderQuantumCart();
+        }
+
+        // ÇIKIŞ FONKSİYONUNU DA ŞÖYLE GÜNCELLE
+        function forceTerminalLogout() {
+            if (confirm("Bağlantı kesilsin mi?")) {
+                localStorage.removeItem('sovereign_user');
+                localStorage.removeItem('sovereign_cart');
+                showQuantumToast("ÇIKIŞ YAPILDI", "Güvenli çıkış sağlandı.", "warning");
+
+                // Sayfayı yenilemek yerine UI'yı güncelle
+                updateHeaderUI();
+            }
+        }
+
+        // Giriş Taklit Fonksiyonu (Test için)
+        function launchAuthProtocol() {
+            const name = prompt("Kullanıcı Adınız:", "Ajan");
+            if (name) {
+                const userData = {
+                    name: name,
+                    email: name.toLowerCase() + "@turkpin.com",
+                    balance: 1250.00,
+                    initials: name.substring(0, 2).toUpperCase(),
+                    isLoggedIn: true
+                };
+                localStorage.setItem('sovereign_user', JSON.stringify(userData));
+                updateHeaderUI();
+                showQuantumToast("HOŞ GELDİN", "Giriş başarılı!", "success");
+            }
+        }
+        /* --- [A] QUANTUM MEMORY ARCHIVE (LOCAL STORAGE) --- */
+        const SOVEREIGN_CORE = {
+            // İlk kurulum veya yerel veriyi çekme
+            getUser: () => JSON.parse(localStorage.getItem('sovereign_user')) || {
+                name: "Sovereign Ajanı",
+                email: "quantum.ops@turkpin.com",
+                balance: 1250.00,
+                initials: "US",
+                isLoggedIn: true
+            },
+            setUser: (data) => localStorage.setItem('sovereign_user', JSON.stringify(data)),
+            getCart: () => JSON.parse(localStorage.getItem('sovereign_cart')) || [],
+            setCart: (data) => localStorage.setItem('sovereign_cart', JSON.stringify(data))
+        };
+
+        /* --- [B] SİSTEM BAŞLATICI (INITIALIZER) --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("%c TURKPIN SOVEREIGN OS v25.4 INITIALIZED ", "background: #ff6a70; color: white; font-weight: 900; padding: 5px; border-radius: 5px;");
+
+            syncUserTerminal();
+            initPillDropdown();
+            initMarketDynamics();
+            initScrollObserver();
+            renderQuantumCart();
+        });
+
+        /* --- [C] USER PILL & DROPDOWN ENGINE (RESİMDEKİ MEKANİZMA) --- */
+        function initPillDropdown() {
+            const pill = document.getElementById('quantumUserPill');
+            const dropdown = document.getElementById('quantumDropdown');
+
+            // Toggle Mechanism
+            pill.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isActive = dropdown.classList.contains('active');
+
+                // Kapat/Aç Animasyonu
+                if (!isActive) {
+                    dropdown.style.display = 'block';
+                    setTimeout(() => dropdown.classList.add('active'), 10);
+                } else {
+                    dropdown.classList.remove('active');
+                    setTimeout(() => dropdown.style.display = 'none', 400);
+                }
+            });
+
+            // Global Click to Close
+            document.addEventListener('click', (e) => {
+                if (!pill.contains(e.target)) {
+                    dropdown.classList.remove('active');
+                    setTimeout(() => dropdown.style.display = 'none', 400);
+                }
+            });
+        }
+
+        /* --- [D] SEPET MOTORU (ADD / REMOVE / RENDER) --- */
+        function toggleSovereignCart() {
+            const drawer = document.getElementById('quantumCartDrawer');
+            const overlay = document.getElementById('quantumCartOverlay');
+
+            drawer.classList.toggle('active');
+            overlay.classList.toggle('active');
+
+            // Lock Body Scroll
+            document.body.style.overflow = drawer.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        function addQuantumItemToCart(id, name, price) {
+            let cart = SOVEREIGN_CORE.getCart();
+            const item = { cartId: Date.now(), id, name, price };
+
+            cart.push(item);
+            SOVEREIGN_CORE.setCart(cart);
+
+            renderQuantumCart();
+            showQuantumToast("🛒 ENVANTER GÜNCELLENDİ", `${name} başarıyla sepete enjekte edildi.`, "success");
+
+            // Otomatik Sepet Açma (Opsiyonel)
+            if (!document.getElementById('quantumCartDrawer').classList.contains('active')) {
+                setTimeout(toggleSovereignCart, 400);
+            }
+        }
+
+        function removeQuantumItem(cartId) {
+            let cart = SOVEREIGN_CORE.getCart().filter(i => i.cartId !== cartId);
+            SOVEREIGN_CORE.setCart(cart);
+            renderQuantumCart();
+            showQuantumToast("🗑️ SİSTEMDEN SİLİNDİ", "Ürün envanterden temizlendi.", "warning");
+        }
+
+        function renderQuantumCart() {
+            const list = document.getElementById('quantumCartList');
+            const totalDisplay = document.getElementById('quantumTotalAmount');
+            const counter = document.getElementById('globalCartCounter');
+            const cart = SOVEREIGN_CORE.getCart();
+
+            counter.innerText = cart.length;
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align: center; margin-top: 100px; opacity: 0.3;">
+                        <span style="font-size: 80px; display: block; margin-bottom: 20px;">🛒</span>
+                        <p style="font-weight: 800; letter-spacing: 2px;">CEPHANENİZ BOŞ, AJAN.</p>
+                    </div>`;
+                totalDisplay.innerText = "0.00 TL";
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="cart-quantum-item">
+                        <div class="cart-item-thumb">📦</div>
+                        <div class="cart-item-detail">
+                            <b>${item.name}</b>
+                            <span>${item.price.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL</span>
+                        </div>
+                        <button style="color: var(--dan); font-weight: 900; font-size: 11px;" onclick="removeQuantumItem(${item.cartId})">SİL</button>
+                    </div>`;
+            }).join('');
+
+            totalDisplay.innerText = total.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + " TL";
+        }
+
+        /* --- [E] MARKET DYNAMICS (BORSA BARLARI) --- */
+        function initMarketDynamics() {
+            const barlar = document.querySelectorAll('.an-bar-element');
+            const transStat = document.getElementById('live-transactions');
+
+            setInterval(() => {
+                // Bar Boyutlarını Oynat
+                barlar.forEach(bar => {
+                    const h = Math.floor(Math.random() * 85) + 15;
+                    bar.style.height = h + "%";
+                });
+
+                // İstatistikleri Manipüle Et (Canlı Hisset)
+                let val = parseFloat(transStat.innerText);
+                val += (Math.random() * 0.1);
+                transStat.innerText = val.toFixed(1) + "M";
+            }, 3000);
+        }
+        /* --- [F] BAKİYE ENJEKSİYON PROTOKOLÜ (RESİMDEKİ 3. SEÇENEK) --- */
+        function injectBalanceProtocol() {
+            let user = SOVEREIGN_CORE.getUser();
+            const amount = prompt("Yüklenecek Mühimmat Miktarı (TL):", "500");
+
+            if (amount && !isNaN(amount)) {
+                const finalAmt = parseFloat(amount);
+                user.balance += finalAmt;
+                SOVEREIGN_CORE.setUser(user);
+
+                syncUserTerminal();
+                showQuantumToast("💳 BAKİYE ENJEKTE EDİLDİ", `${finalAmt.toLocaleString('tr-TR')} TL cüzdanınıza tanımlandı.`, "success");
+
+                // Dropdown'ı kapat
+                document.getElementById('quantumDropdown').classList.remove('active');
+                setTimeout(() => document.getElementById('quantumDropdown').style.display = 'none', 400);
+            } else {
+                showQuantumToast("HATA", "Geçersiz miktar girişi yapıldı.", "warning");
+            }
+        }
+
+        /* --- [G] TERMINAL AUTH SYNC (KİMLİK SENKRONİZASYONU) --- */
+        function syncUserTerminal() {
+            const user = SOVEREIGN_CORE.getUser();
+
+            // Header Elementleri
+            document.getElementById('headerBalance').innerText =
+                user.balance.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + " TL";
+            document.getElementById('headerAvatar').innerText = user.initials;
+
+            // Dropdown Elementleri
+            document.getElementById('dropdownUserName').innerText = user.name;
+            document.getElementById('dropdownUserMail').innerText = user.email;
+
+            console.log("Terminal Sync: Connection secure for " + user.name);
+        }
+
+        /* --- [H] SEARCH ENGINE MATRIX (ARAMA MOTORU) --- */
+        function initQuantumSearch() {
+            const searchInput = document.getElementById('masterQuantumSearch');
+            // Eğer HTML'de search input yoksa hata vermemesi için kontrol
+            if (!searchInput) return;
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const cards = document.querySelectorAll('.p-card-quantum');
+
+                cards.forEach(card => {
+                    const title = card.querySelector('.p-title-main').innerText.toLowerCase();
+                    const cat = card.querySelector('.p-cat-label').innerText.toLowerCase();
+
+                    if (title.includes(query) || cat.includes(query)) {
+                        card.style.display = 'flex';
+                        card.style.animation = 'fadeInUp 0.5s forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        /* --- [I] SCROLL OBSERVER & REVEAL ENGINE --- */
+        function initScrollObserver() {
+            const header = document.getElementById('masterHeader');
+            const topBtn = document.getElementById('scrollToTop');
+            const revealNodes = document.querySelectorAll('.reveal-element');
+
+            window.addEventListener('scroll', () => {
+                const scrollPos = window.scrollY;
+
+                // Header Shrink Effect
+                if (scrollPos > 80) {
+                    header.classList.add('scrolled');
+                    topBtn.style.opacity = "1";
+                    topBtn.style.visibility = "visible";
+                    topBtn.style.transform = "translateY(0)";
+                } else {
+                    header.classList.remove('scrolled');
+                    topBtn.style.opacity = "0";
+                    topBtn.style.visibility = "hidden";
+                    topBtn.style.transform = "translateY(20px)";
+                }
+
+                // Element Reveal Logic (Satır sayısını artıran döngü)
+                revealNodes.forEach(node => {
+                    const nodeTop = node.getBoundingClientRect().top;
+                    const triggerPoint = window.innerHeight - 150;
+
+                    if (nodeTop < triggerPoint) {
+                        node.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        /* --- [J] NOTIFICATION SYSTEM (TOASTS) --- */
+        function showQuantumToast(title, message, type = "success") {
+            const toast = document.getElementById('quantumToast');
+            const tTitle = document.getElementById('toastTitle');
+            const tMsg = document.getElementById('toastMessage');
+            const tIcon = document.getElementById('toastIcon');
+
+            tTitle.innerText = title;
+            tMsg.innerText = message;
+
+            // UI Feedback
+            if (type === "warning") {
+                tTitle.style.color = "var(--dan)";
+                tIcon.innerText = "⚠️";
+            } else {
+                tTitle.style.color = "var(--p)";
+                tIcon.innerText = "🛒";
+            }
+
+            // Slide In
+            toast.style.transform = "translateX(0)";
+
+            // Auto Hide
+            setTimeout(() => {
+                toast.style.transform = "translateX(250%)";
+            }, 4500);
+        }
+
+        /* --- [K] PROTOCOL ACTIONS --- */
+        function launchCheckoutProtocol() {
+            const cart = SOVEREIGN_CORE.getCart();
+            if (cart.length === 0) {
+                showQuantumToast("HATA", "Envanteriniz boş, mühimmat ekleyin.", "warning");
+                return;
+            }
+
+            const total = document.getElementById('quantumTotalAmount').innerText;
+            alert(`[Sovereign OS] Ödeme Protokolü Hazırlanıyor...\n\nSipariş Tutarı: ${total}\nDurum: Güvenli Bağlantı Kuruldu.\n\nÖdeme sayfasına yönlendiriliyorsunuz.`);
+        }
+
+        function forceTerminalLogout() {
+            if (confirm("Çıkış yapmak istediğinize emin misiniz?")) {
+                // Hafızayı temizle
+                localStorage.removeItem('sovereign_user');
+                localStorage.removeItem('sovereign_cart');
+
+                // Sayfayı tamamen yenile (Böylece HTML "Giriş Yap/Üye Ol" haline geri döner)
+                window.location.href = "index.html";
+            }
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('sovereign_user'));
+            const userPill = document.getElementById('quantumUserPill'); // Bakiye Hapı ID'si
+            const hub = document.querySelector('.user-recon-hub'); // Butonların olduğu alan
+
+            if (!user) {
+                // Eğer giriş yapılmamışsa hapı sil, yerine butonları koy
+                hub.innerHTML = `
+            <button class="cart-trigger-quantum" onclick="toggleSovereignCart()">🛒</button>
+            <div style="display:flex; gap:10px; margin-left:10px;">
+                <button onclick="location.reload()" style="font-weight:800;">Giriş Yap</button>
+                <button onclick="location.reload()" style="background:#ff6a70; color:white; padding:8px 15px; border-radius:10px;">Üye Ol</button>
+            </div>
+        `;
+            }
+        });
+
+        function launchAuthProtocol() {
+            // Kullanıcıdan isim iste (Gerçek sistemde burası login sayfası olur)
+            const name = prompt("Kod Adınız (Giriş Yap):", "Ajan");
+
+            if (name && name.trim() !== "") {
+                const userData = {
+                    name: name,
+                    email: name.toLowerCase().replace(/\s/g, '') + "@turkpin.com",
+                    balance: 1250.00, // Başlangıç bakiyesi
+                    initials: name.substring(0, 2).toUpperCase(),
+                    isLoggedIn: true
+                };
+
+                // Veriyi kaydet ve sayfayı yenile (Hapın gelmesi için)
+                localStorage.setItem('sovereign_user', JSON.stringify(userData));
+                showQuantumToast("BAŞARILI", "Giriş yapıldı, terminale bağlanılıyor...", "success");
+
+                setTimeout(() => location.reload(), 1000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('sovereign_user'));
+            const hub = document.querySelector('.user-recon-hub');
+
+            if (!user) {
+                hub.innerHTML = `
+            <button class="cart-trigger-quantum" onclick="toggleSovereignCart()">🛒</button>
+            <div style="display:flex; gap:10px; margin-left:10px;">
+                <button onclick="launchAuthProtocol()" style="font-weight:800; cursor:pointer;">Giriş Yap</button>
+                <button onclick="launchAuthProtocol()" style="background:#ff6a70; color:white; padding:8px 15px; border-radius:10px; font-weight:800; cursor:pointer;">Üye Ol</button>
+            </div>
+        `;
+            }
+        });
+
+        // Initialize Arama Motoru
+        initQuantumSearch();
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güvenli Ödeme | Turkpin Ödeme Sayfası</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] GLOBAL AYARLAR --- */
+        :root {
+            --primary: #ff6a70;
+            --primary-dark: #e85a60;
+            --secondary: #1a1a1a;
+            --bg-body: #f4f7f9;
+            --white: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --border: #e1e8ed;
+            --success: #27ae60;
+            --radius-lg: 20px;
+            --radius-sm: 10px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-main); }
+        button { cursor: pointer; border: none; font-family: inherit; transition: var(--transition); }
+
+        .container { width: 1200px; max-width: 95%; margin: 0 auto; }
+
+        /* --- [2] ÖDEME STEPS (HEADER) --- */
+        .checkout-header {
+            background: var(--white);
+            padding: 30px 0;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .header-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo img { height: 40px; }
+
+        .checkout-steps { display: flex; gap: 30px; }
+        .step { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; color: var(--text-muted); opacity: 0.5; }
+        .step.active { opacity: 1; color: var(--primary); }
+        .step.done { opacity: 1; color: var(--success); }
+        .step-num { width: 25px; height: 25px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+
+        /* --- [3] ANA DÜZEN --- */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            padding-bottom: 100px;
+        }
+
+        /* --- [4] SOL PANEL: BİLGİLER VE ÖDEME --- */
+        .checkout-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--bg-body);
+        }
+
+        .section-title h2 { font-family: 'Poppins', sans-serif; font-size: 22px; }
+        .section-title span { background: var(--primary); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+
+        /* Form Yapısı */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 8px; color: var(--text-muted); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            font-size: 14px;
+            background: #fafafa;
+        }
+
+        .form-group input:focus { border-color: var(--primary); background: #fff; }
+
+        /* Ödeme Metodları */
+        .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+        .method-box {
+            border: 2px solid var(--border);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .method-box:hover { border-color: var(--primary); }
+        .method-box.active { border-color: var(--primary); background: #fff9f9; }
+        .method-box i { font-size: 30px; display: block; margin-bottom: 10px; }
+        .method-box span { font-weight: 700; font-size: 14px; }
+
+        /* --- [5] SAĞ PANEL: ÖZET --- */
+        .order-summary {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .summary-header { font-weight: 800; font-size: 18px; margin-bottom: 20px; }
+
+        .summary-items { max-height: 200px; overflow-y: auto; margin-bottom: 20px; }
+        .mini-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bg-body);
+            font-size: 13px;
+        }
+        .mini-item strong { font-weight: 700; }
+
+        .summary-totals { margin-top: 20px; border-top: 2px solid var(--bg-body); padding-top: 20px; }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 600; font-size: 14px; color: var(--text-muted); }
+        .total-row.grand { margin-top: 15px; font-size: 22px; font-weight: 900; color: var(--secondary); }
+        .total-row.grand span:last-child { color: var(--primary); }
+
+        .btn-confirm {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 25px;
+            box-shadow: 0 10px 20px rgba(255, 106, 112, 0.2);
+        }
+
+        .btn-confirm:hover { transform: translateY(-3px); background: var(--secondary); }
+
+        /* --- [6] BAŞARI MODALI --- */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .success-card {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 500px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .success-icon {
+            width: 80px; height: 80px; background: var(--success); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 40px; margin: 0 auto 25px;
+        }
+
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* Mobil */
+        @media (max-width: 992px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+            .checkout-steps { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="checkout-header">
+        <div class="container header-flex">
+            <div class="logo"><a href="index.html"><img src="assets/img/türkpinlogo.png" alt="Logo"></a></div>
+            <div class="checkout-steps">
+                <div class="step done"><span class="step-num">✓</span> Sepet</div>
+                <div class="step active"><span class="step-num">2</span> Ödeme & Onay</div>
+                <div class="step"><span class="step-num">3</span> Tamamlandı</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="checkout-grid">
+            
+            <div class="checkout-left">
+                
+                <div class="checkout-section">
+                    <div class="section-title">
+                        <span>1</span>
+                        <h2>Teslimat Bilgileri</h2>
+                    </div>
+                    <form class="form-grid">
+                        <div class="form-group">
+                            <label>Adınız</label>
+                            <input type="text" id="custName" placeholder="Örn: Ahmet" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Soyadınız</label>
+                            <input type="text" id="custSurname" placeholder="Örn: Yılmaz" required>
+                        </div>
+                        <div class="form-group">
+                            <label>E-posta Adresiniz</label>
+                            <input type="email" placeholder="ahmet@mail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon Numaranız</label>
+                            <input type="tel" placeholder="05XX XXX XX XX" required>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-section">
+                    <div class="section-title">
+                        <span>2</span>
+                        <h2>Ödeme Yöntemi Seçin</h2>
+                    </div>
+                    <div class="payment-methods">
+                        <div class="method-box active" onclick="selectMethod(this, 'card')">
+                            <i>💳</i>
+                            <span>Kredi / Banka Kartı</span>
+                        </div>
+                        <div class="method-box" onclick="selectMethod(this, 'balance')">
+                            <i>💰</i>
+                            <span>Turkpin Bakiyesi</span>
+                        </div>
+                    </div>
+
+                    <div id="cardDetails" style="margin-top: 30px;">
+                        <div class="form-group">
+                            <label>Kart Numarası</label>
+                            <input type="text" placeholder="**** **** **** ****">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label>Son Kullanma</label>
+                                <input type="text" placeholder="AA / YY">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="password" placeholder="***">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="balanceDetails" style="display:none; margin-top:30px; background:#f0f9ff; padding:20px; border-radius:10px;">
+                        <p style="font-weight:700; color:#0369a1;">Mevcut Bakiyeniz: 250.00 TL</p>
+                        <p style="font-size:12px; color:#0c4a6e; margin-top:5px;">Sipariş tutarı bakiyenizden düşülecektir.</p>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <div class="section-title">
+                        <span>3</span>
+                        <h2>Sipariş Notu (Opsiyonel)</h2>
+                    </div>
+                    <div class="form-group full">
+                        <textarea rows="4" placeholder="Teslimat ile ilgili belirtmek istediğiniz bir not varsa buraya yazabilirsiniz..."></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <aside class="checkout-right">
+                <div class="order-summary">
+                    <div class="summary-header">Sipariş Özeti</div>
+                    
+                    <div class="summary-items" id="summaryItems">
+                        <div class="mini-item"><span>1x Valorant 600 VP</span> <strong>95.00 TL</strong></div>
+                        <div class="mini-item"><span>2x LoL 400 RP</span> <strong>240.00 TL</strong></div>
+                    </div>
+
+                    <div class="summary-totals">
+                        <div class="total-row"><span>Ara Toplam</span> <span>335.00 TL</span></div>
+                        <div class="total-row"><span>KDV (%20)</span> <span>67.00 TL</span></div>
+                        <div class="total-row" style="color:var(--success)"><span>İndirim (Kupon)</span> <span>-20.00 TL</span></div>
+                        <div class="total-row grand">
+                            <span>Toplam</span>
+                            <span id="finalPrice">382.00 TL</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <label style="display:flex; gap:10px; font-size:11px; cursor:pointer;">
+                            <input type="checkbox" checked>
+                            <span>Mesafeli Satış Sözleşmesini ve İptal Şartlarını kabul ediyorum.</span>
+                        </label>
+                    </div>
+
+                    <button class="btn-confirm" onclick="completeOrder()">SİPARİŞİ ONAYLA</button>
+                    
+                    <div style="text-align:center; margin-top:20px;">
+                        <img src="assets/img/ssl-secure.png" style="height:30px; opacity:0.5;">
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="success-overlay" id="successModal">
+        <div class="success-card">
+            <div class="success-icon">✓</div>
+            <h2 style="font-size:30px; margin-bottom:15px;">Siparişiniz Alındı!</h2>
+            <p style="color:#666; margin-bottom:30px;">Sipariş numaranız <b>#TP-99283</b>. E-pin kodlarınız kısa süre içinde "Siparişlerim" sayfasında görünecek ve e-posta adresinize gönderilecektir.</p>
+            <button class="btn-confirm" onclick="window.location.href='orders.html'">SİPARİŞLERİME GİT</button>
+        </div>
+    </div>
+
+    <script>
+        // ÖDEME YÖNTEMİ SEÇİMİ
+        function selectMethod(el, type) {
+            document.querySelectorAll('.method-box').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+
+            if(type === 'card') {
+                document.getElementById('cardDetails').style.display = 'block';
+                document.getElementById('balanceDetails').style.display = 'none';
+            } else {
+                document.getElementById('cardDetails').style.display = 'none';
+                document.getElementById('balanceDetails').style.display = 'block';
+            }
+        }
+
+        // SİPARİŞİ TAMAMLA
+        function completeOrder() {
+            const name = document.getElementById('custName').value;
+            if(!name) {
+                alert("Lütfen teslimat bilgilerini eksiksiz doldurun!");
+                return;
+            }
+
+            const btn = document.querySelector('.btn-confirm');
+            btn.innerHTML = "İŞLENİYOR...";
+            btn.disabled = true;
+
+            // Simüle edilmiş bekleme süresi
+            setTimeout(() => {
+                document.getElementById('successModal').style.display = 'flex';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

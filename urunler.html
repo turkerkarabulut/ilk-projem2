@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Kataloğu ve Fiyat Listesi | Turkpin</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] TURKPIN PREMİUM DEĞİŞKENLER --- */
+        :root {
+            --primary: #ff6a70;
+            --primary-soft: #fff1f2;
+            --secondary: #1e293b;
+            --bg-body: #f4f7fa;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --radius-xl: 30px;
+            --radius-md: 15px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- [2] TEMEL SIFIRLAMA --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; transition: var(--transition); }
+        button { cursor: pointer; border: none; font-family: inherit; transition: var(--transition); }
+
+        .container { width: 1350px; max-width: 95%; margin: 0 auto; }
+
+        /* --- [3] PROFESYONEL HEADER --- */
+        .catalog-header {
+            background: var(--white);
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .header-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo img { height: 45px; }
+
+        .search-catalog {
+            position: relative;
+            width: 400px;
+        }
+
+        .search-catalog input {
+            width: 100%;
+            padding: 12px 25px;
+            padding-right: 50px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: #fafafa;
+            font-weight: 500;
+        }
+
+        .search-catalog input:focus { border-color: var(--primary); background: white; }
+
+        /* --- [4] ANA KATALOG DÜZENİ --- */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            padding: 40px 0 100px;
+        }
+
+        /* Sol Kategori Menüsü */
+        .sidebar-menu {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            height: fit-content;
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 120px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-menu h4 { font-family: 'Poppins'; font-size: 18px; margin-bottom: 25px; border-bottom: 2px solid var(--bg-body); padding-bottom: 15px; }
+        
+        .cat-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .cat-link:hover, .cat-link.active { background: var(--primary-soft); color: var(--primary); }
+        .cat-link span { background: white; padding: 2px 8px; border-radius: 6px; font-size: 11px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+        /* --- [5] ÜRÜN LİSTELEME ALANI --- */
+        .product-section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .product-section-title h1 { font-family: 'Poppins'; font-size: 32px; font-weight: 900; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        /* Ürün Kartı (Ultra Detaylı) */
+        .p-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            position: relative;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .p-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.06);
+            border-color: var(--primary);
+        }
+
+        .p-img-box {
+            background: #f8fafc;
+            border-radius: 20px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .p-img-box img { width: 85%; transition: 0.5s; }
+        .p-card:hover .p-img-box img { transform: scale(1.1) rotate(2deg); }
+
+        .p-badge {
+            position: absolute;
+            top: 15px; left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .p-cat-tag { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .p-name { font-size: 17px; font-weight: 800; margin-bottom: 12px; height: 48px; overflow: hidden; line-height: 1.4; }
+
+        .p-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 10px 0;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .det-item { font-size: 12px; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+        .det-item i { color: var(--success); }
+
+        .p-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .p-price-wrap { display: flex; flex-direction: column; }
+        .old-price { font-size: 12px; text-decoration: line-through; color: var(--text-muted); }
+        .new-price { font-size: 24px; font-weight: 900; color: var(--secondary); }
+        .new-price small { font-size: 14px; margin-left: 2px; }
+
+        .btn-buy-catalog {
+            background: var(--secondary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .p-card:hover .btn-buy-catalog { background: var(--primary); box-shadow: 0 10px 20px rgba(255, 106, 112, 0.3); }
+
+        /* --- [6] PAGINATION --- */
+        .page-bar {
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .p-num {
+            width: 45px; height: 45px; background: white; border: 1px solid var(--border);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-weight: 800; color: var(--text-muted);
+        }
+
+        .p-num.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+
+        /* --- [7] TOAST NOTIFICATION --- */
+        #cartToast {
+            position: fixed; bottom: 40px; right: 40px;
+            background: var(--secondary); color: white; padding: 20px 40px;
+            border-radius: 15px; font-weight: 800; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            display: none; z-index: 9999; animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .sidebar-menu { display: none; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="catalog-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <a href="index.html"><img src="assets/img/türkpinlogo.png" alt="Turkpin"></a>
+            </div>
+            <div class="search-catalog">
+                <input type="text" id="catalogSearch" placeholder="Oyun veya ürün ara..." onkeyup="filterProducts()">
+                <span style="position:absolute; right:20px; top:12px; opacity:0.3;">🔍</span>
+            </div>
+            <div class="header-actions">
+                <button style="background:var(--primary-soft); color:var(--primary); padding:10px 20px; border-radius:10px; font-weight:800;">
+                    🛒 Sepetim (0)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="main-layout">
+            
+            <aside class="sidebar-menu">
+                <h4>Kategoriler</h4>
+                <a href="#" class="cat-link active">Valorant VP <span>24</span></a>
+                <a href="#" class="cat-link">PUBG Mobile UC <span>18</span></a>
+                <a href="#" class="cat-link">League of Legends RP <span>12</span></a>
+                <a href="#" class="cat-link">Steam Cüzdan Kodu <span>9</span></a>
+                <a href="#" class="cat-link">Razer Gold <span>15</span></a>
+                <a href="#" class="cat-link">Zula Altını <span>6</span></a>
+                <a href="#" class="cat-link">Free Fire Elmas <span>10</span></a>
+                <a href="#" class="cat-link">Roblox Robux <span>8</span></a>
+                <a href="#" class="cat-link">Netflix Hediyeleri <span>4</span></a>
+                
+                <div style="margin-top: 30px; padding: 20px; background: #fafafa; border-radius: 15px;">
+                    <p style="font-size: 12px; font-weight: 800; color: var(--text-muted);">GÜVENLİK NOTU</p>
+                    <p style="font-size: 11px; margin-top: 10px;">Turkpin üzerinden yapacağınız tüm alımlarda kodlarınız anında teslim edilir.</p>
+                </div>
+            </aside>
+
+            <section class="content-main">
+                <div class="product-section-title">
+                    <div>
+                        <h1>Tüm Ürünler</h1>
+                        <p style="color:var(--text-muted); font-size:14px; font-weight:600;">En güncel fiyatlarla oyun keyfini sürdür.</p>
+                    </div>
+                    <select style="padding:10px 20px; border-radius:10px; border:1px solid var(--border); font-weight:700;">
+                        <option>Sıralama: Önerilen</option>
+                        <option>Fiyat: Artan</option>
+                        <option>Fiyat: Azalan</option>
+                    </select>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    <div class="p-card">
+                        <div class="p-badge">POPÜLER</div>
+                        <div class="p-img-box">
+                            <img src="assets/img/products/valo-600.png" onerror="this.src='https://via.placeholder.com/150?text=600+VP'">
+                        </div>
+                        <span class="p-cat-tag">Riot Games</span>
+                        <h3 class="p-name">Valorant 600 VP (Points) Paketi</h3>
+                        <div class="p-details">
+                            <div class="det-item"><i>✓</i> Otomatik</div>
+                            <div class="det-item"><i>★</i> 4.9</div>
+                        </div>
+                        <div class="p-footer">
+                            <div class="p-price-wrap">
+                                <span class="old-price">135.00 TL</span>
+                                <span class="new-price">115.00 <small>TL</small></span>
+                            </div>
+                            <button class="btn-buy-catalog" onclick="addToCart('600 VP')">🛒</button>
+                        </div>
+                    </div>
+
+                    <div class="p-card">
+                        <div class="p-img-box">
+                            <img src="assets/img/products/valo-1200.png" onerror="this.src='https://via.placeholder.com/150?text=1200+VP'">
+                        </div>
+                        <span class="p-cat-tag">Riot Games</span>
+                        <h3 class="p-name">Valorant 1200 VP (Points) Paketi</h3>
+                        <div class="p-details">
+                            <div class="det-item"><i>✓</i> Otomatik</div>
+                            <div class="det-item"><i>★</i> 5.0</div>
+                        </div>
+                        <div class="p-footer">
+                            <div class="p-price-wrap">
+                                <span class="new-price">220.00 <small>TL</small></span>
+                            </div>
+                            <button class="btn-buy-catalog" onclick="addToCart('1200 VP')">🛒</button>
+                        </div>
+                    </div>
+
+                    <div class="p-card">
+                        <div class="p-badge" style="background:#10b981;">FIRSAT</div>
+                        <div class="p-img-box">
+                            <img src="assets/img/products/pubg-660.png" onerror="this.src='https://via.placeholder.com/150?text=PUBG+UC'">
+                        </div>
+                        <span class="p-cat-tag">Tencent Games</span>
+                        <h3 class="p-name">PUBG Mobile 660 UC Yükleme</h3>
+                        <div class="p-details">
+                            <div class="det-item"><i>✓</i> 0-15 Dk</div>
+                            <div class="det-item"><i>★</i> 4.7</div>
+                        </div>
+                        <div class="p-footer">
+                            <div class="p-price-wrap">
+                                <span class="old-price">250.00 TL</span>
+                                <span class="new-price">199.90 <small>TL</small></span>
+                            </div>
+                            <button class="btn-buy-catalog" onclick="addToCart('660 UC')">🛒</button>
+                        </div>
+                    </div>
+
+                    <div class="p-card">
+                        <div class="p-img-box"><img src="https://via.placeholder.com/150?text=STEAM"></div>
+                        <span class="p-cat-tag">Valve</span>
+                        <h3 class="p-name">Steam 100 TL Cüzdan Kodu</h3>
+                        <div class="p-footer">
+                            <div class="p-price-wrap"><span class="new-price">100.00 <small>TL</small></span></div>
+                            <button class="btn-buy-catalog" onclick="addToCart('Steam 100')">🛒</button>
+                        </div>
+                    </div>
+
+                    <div class="p-card">
+                        <div class="p-img-box"><img src="https://via.placeholder.com/150?text=LOL+RP"></div>
+                        <span class="p-cat-tag">Riot Games</span>
+                        <h3 class="p-name">League of Legends 840 RP</h3>
+                        <div class="p-footer">
+                            <div class="p-price-wrap"><span class="new-price">235.00 <small>TL</small></span></div>
+                            <button class="btn-buy-catalog" onclick="addToCart('840 RP')">🛒</button>
+                        </div>
+                    </div>
+
+                    <div class="p-card">
+                        <div class="p-img-box"><img src="https://via.placeholder.com/150?text=RAZER"></div>
+                        <span class="p-cat-tag">Razer</span>
+                        <h3 class="p-name">Razer Gold 50 TL Bakiye</h3>
+                        <div class="p-footer">
+                            <div class="p-price-wrap"><span class="new-price">50.00 <small>TL</small></span></div>
+                            <button class="btn-buy-catalog" onclick="addToCart('Razer 50')">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-bar">
+                    <div class="p-num active">1</div>
+                    <div class="p-num">2</div>
+                    <div class="p-num">3</div>
+                    <div class="p-num">❯</div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <footer style="background:white; padding:60px 0; border-top:1px solid var(--border); text-align:center;">
+        <img src="assets/img/türkpinlogo.png" style="height:35px; opacity:0.4; margin-bottom:20px;">
+        <p style="font-size:13px; color:var(--text-muted);">&copy; 2026 Turkpin Dijital Hizmetler. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <div id="cartToast">Ürün sepete eklendi! 🛒</div>
+
+    <script>
+        // ARAMA FİLTRELEME SİMÜLASYONU
+        function filterProducts() {
+            const val = document.getElementById('catalogSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.p-card');
+            
+            cards.forEach(card => {
+                const name = card.querySelector('.p-name').innerText.toLowerCase();
+                if(name.includes(val)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // SEPETE EKLEME BİLDİRİMİ
+        function addToCart(name) {
+            const toast = document.getElementById('cartToast');
+            toast.innerText = name + " sepete eklendi! 🛒";
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Kategori Tıklama Aktifliği
+        document.querySelectorAll('.cat-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.cat-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

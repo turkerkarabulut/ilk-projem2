@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güvenlik Merkezi | Turkpin Koruma Kalkanı</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] GÜVENLİK TEMASI DEĞİŞKENLERİ --- */
+        :root {
+            --primary: #ff6a70;
+            --secondary: #1e293b;
+            --success: #10b981;
+            --info: #3b82f6;
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-xl: 30px;
+            --radius-md: 15px;
+            --shadow: 0 20px 40px rgba(0,0,0,0.05);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- [2] BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-dark); line-height: 1.6; }
+        
+        .container { width: 1200px; max-width: 95%; margin: 0 auto; }
+
+        /* --- [3] SECURITY HERO SECTION --- */
+        .security-hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 60px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .security-hero::before {
+            content: 'SECURE';
+            position: absolute;
+            font-size: 180px;
+            font-weight: 900;
+            opacity: 0.03;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .security-hero h1 { font-family: 'Poppins'; font-size: 48px; margin-bottom: 20px; }
+        .security-hero p { font-size: 18px; opacity: 0.8; max-width: 700px; margin: 0 auto; }
+        
+        .shield-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px var(--success));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- [4] GÜVENLİK KATMANLARI GRID --- */
+        .layers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: -60px;
+            margin-bottom: 80px;
+        }
+
+        .layer-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .layer-card:hover { transform: translateY(-10px); border-color: var(--success); }
+        .layer-card i { font-size: 45px; color: var(--success); margin-bottom: 20px; display: block; }
+        .layer-card h3 { font-family: 'Poppins'; font-size: 20px; margin-bottom: 15px; }
+        .layer-card p { font-size: 14px; color: var(--text-muted); }
+
+        /* --- [5] DETAYLI BİLGİ ALANLARI --- */
+        .security-main {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            margin-bottom: 100px;
+        }
+
+        .info-content {
+            background: white;
+            padding: 50px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .info-content h2 { font-family: 'Poppins'; margin-bottom: 30px; border-left: 6px solid var(--success); padding-left: 20px; }
+        .info-content p { margin-bottom: 20px; font-size: 15px; color: #4b5563; }
+        
+        .check-list li {
+            list-style: none;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .check-list i { color: var(--success); font-weight: 900; }
+
+        /* Canlı Status Sidebar */
+        .status-sidebar {
+            background: var(--white);
+            padding: 35px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            height: fit-content;
+            border: 1px solid var(--border);
+        }
+
+        .status-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .status-dot { width: 12px; height: 12px; background: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success); }
+        
+        .scan-line {
+            height: 4px; background: #f1f5f9; border-radius: 10px; margin: 20px 0; overflow: hidden;
+        }
+        .scan-progress { height: 100%; background: var(--success); width: 100%; animation: scan 3s infinite linear; }
+        
+        @keyframes scan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        /* --- [6] FOOTER & CALL TO ACTION --- */
+        .security-cta {
+            background: var(--secondary);
+            color: white;
+            padding: 60px;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .btn-report {
+            background: var(--primary);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 16px;
+            margin-top: 25px;
+            display: inline-block;
+        }
+
+        .btn-report:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,106,112,0.3); }
+
+        footer { text-align: center; padding: 40px 0; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <section class="security-hero">
+        <div class="container">
+            <span class="shield-icon">🛡️</span>
+            <h1>Güvenliğiniz Bizim Önceliğimiz</h1>
+            <p>Turkpin, en gelişmiş şifreleme yöntemleri ve yapay zeka destekli koruma sistemleri ile hem verilerinizi hem de cüzdanınızı 7/24 korur.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="layers-grid">
+            <div class="layer-card">
+                <i>💳</i>
+                <h3>3D Secure 2.0</h3>
+                <p>Tüm kredi kartı işlemleriniz banka onaylı 3D Secure altyapısı ile gerçekleştirilir.</p>
+            </div>
+            <div class="layer-card">
+                <i>🔐</i>
+                <h3>256-Bit SSL</h3>
+                <p>Sitemiz üzerinden iletilen tüm veriler askeri düzeyde SSL sertifikası ile şifrelenir.</p>
+            </div>
+            <div class="layer-card">
+                <i>📱</i>
+                <h3>SMS Doğrulama</h3>
+                <p>Hesap girişleriniz ve önemli işlemleriniz için SMS veya Authenticator doğrulaması mevcuttur.</p>
+            </div>
+        </section>
+
+        <section class="security-main">
+            <div class="info-content">
+                <h2>Veri Gizliliği ve KVKK</h2>
+                <p>Turkpin olarak kişisel verilerinizin gizliliğine büyük önem veriyoruz. Toplanan verileriniz yalnızca siparişlerinizin teslimatı ve hesap güvenliğinizin sağlanması amacıyla işlenmektedir.</p>
+                <p>Kredi kartı bilgileriniz sunucularımızda asla saklanmaz; tüm işlemleriniz BRSA lisanslı ödeme kuruluşları üzerinden tokenize edilerek tamamlanır.</p>
+                
+                <h2 style="margin-top: 40px;">Güvenliğiniz İçin Tavsiyeler</h2>
+                <ul class="check-list">
+                    <li><i>✓</i> Turkpin şifrenizi diğer platformlardan farklı ve karmaşık seçin.</li>
+                    <li><i>✓</i> Hesap ayarlarından "İki Faktörlü Doğrulama"yı mutlaka aktif edin.</li>
+                    <li><i>✓</i> Bilgisayarınızda lisanslı bir anti-virüs yazılımı bulundurun.</li>
+                    <li><i>✓</i> Şifrenizi veya size gelen doğrulama kodlarını kimseyle paylaşmayın.</li>
+                </ul>
+            </div>
+
+            <aside class="status-sidebar">
+                <div class="status-header">
+                    <h4 style="font-family: 'Poppins';">Sistem Durumu</h4>
+                    <div class="status-dot"></div>
+                </div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+                    Tüm sistemler aktif ve güvenli olarak çalışıyor.
+                </div>
+                
+                <div style="background: #f8fafc; padding: 15px; border-radius: 10px; font-size: 12px; font-weight: 700;">
+                    🛡️ Firewall: Aktif<br>
+                    🔍 Tarama: Tamamlandı<br>
+                    ☁️ Cloud Koruması: Devrede
+                </div>
+                
+                <div class="scan-line"><div class="scan-progress"></div></div>
+                
+                <p style="font-size: 11px; text-align: center; color: var(--text-muted);">Son Güvenlik Taraması: 1 Dakika Önce</p>
+            </aside>
+        </section>
+
+        <section class="security-cta">
+            <h2>Şüpheli Bir Durum mu Fark Ettiniz?</h2>
+            <p>Hesabınızda size ait olmayan bir işlem veya giriş fark ederseniz saniyeler içinde müdahale edebiliriz.</p>
+            <a href="contact.html" class="btn-report">HEMEN BİLDİRİN</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Turkpin Güvenlik Birimi. Verileriniz Türkiye merkezli sunucularımızda korunmaktadır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

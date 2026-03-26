@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arama Sonuçları | Turkpin Akıllı Arama Motoru</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] TURKPIN PREMİUM DEĞİŞKENLERİ --- */
+        :root {
+            --primary: #ff6a70;
+            --primary-soft: #fff5f5;
+            --secondary: #1e293b;
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-xl: 30px;
+            --radius-md: 15px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- [2] BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-dark); line-height: 1.6; }
+        a { text-decoration: none; transition: var(--transition); }
+        button { cursor: pointer; border: none; font-family: inherit; }
+
+        .container { width: 1200px; max-width: 95%; margin: 0 auto; }
+
+        /* --- [3] ARAMA ÜST ALAN (SEARCH BAR) --- */
+        .search-header-bg {
+            background: var(--white);
+            padding: 50px 0;
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+
+        .search-main-box {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-main-box input {
+            width: 100%;
+            padding: 22px 35px;
+            padding-right: 140px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            font-size: 18px;
+            font-weight: 500;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+
+        .search-main-box input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 15px 35px rgba(255, 106, 112, 0.1);
+        }
+
+        .btn-search-page {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        /* --- [4] SONUÇ BİLGİ VE FİLTRELEME --- */
+        .results-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .results-meta b { color: var(--primary); }
+
+        .filter-tags { display: flex; gap: 10px; }
+        .tag {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .tag.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+
+        /* --- [5] SONUÇ GRİDİ --- */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .result-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border-color: var(--primary);
+        }
+
+        .p-img {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .p-img img { max-width: 80%; max-height: 80%; object-fit: contain; }
+
+        .result-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; height: 44px; overflow: hidden; }
+        .result-card .cat { font-size: 11px; font-weight: 900; color: var(--primary); text-transform: uppercase; margin-bottom: 15px; display: block; }
+        
+        .p-price-box {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .p-price-box .price { font-size: 20px; font-weight: 900; color: var(--secondary); }
+        .p-price-box span { font-size: 12px; opacity: 0.5; }
+
+        .btn-go {
+            width: 100%;
+            background: #f1f5f9;
+            color: var(--secondary);
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .result-card:hover .btn-go { background: var(--primary); color: white; }
+
+        /* --- [6] BOŞ SONUÇ DURUMU (NOT FOUND) --- */
+        .no-results {
+            display: none; /* JS ile açılır */
+            text-align: center;
+            padding: 80px 0;
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--border);
+        }
+
+        .no-results i { font-size: 60px; margin-bottom: 20px; display: block; }
+        .no-results h2 { font-family: 'Poppins'; margin-bottom: 10px; }
+
+        /* --- [7] ÖNERİLEN KATEGORİLER --- */
+        .suggested-section { margin-top: 50px; }
+        .suggested-section h4 { margin-bottom: 25px; font-family: 'Poppins'; font-size: 20px; }
+        .suggested-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; }
+        .suggest-item {
+            background: white; padding: 15px; border-radius: 15px; border: 1px solid var(--border);
+            text-align: center; font-weight: 700; font-size: 12px; cursor: pointer;
+        }
+        .suggest-item:hover { border-color: var(--primary); color: var(--primary); }
+
+    </style>
+</head>
+<body>
+
+    <header class="search-header-bg">
+        <div class="container">
+            <div class="logo" style="text-align:center; margin-bottom:30px;">
+                <a href="index.html"><img src="assets/img/türkpinlogo.png" alt="Turkpin" style="height:45px;"></a>
+            </div>
+            <div class="search-main-box">
+                <input type="text" id="searchInput" placeholder="Oyun, ürün veya paket ismi yazın..." onkeyup="liveSearch()">
+                <button class="btn-search-page">ŞİMDİ ARA</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="results-meta">
+            <p>"<b id="searchTermDisplay">Valorant</b>" araması için <b id="resultCount">12</b> sonuç bulundu.</p>
+            <div class="filter-tags">
+                <div class="tag active">Tümü</div>
+                <div class="tag">E-pin</div>
+                <div class="tag">Cüzdan Kodu</div>
+                <div class="tag">Oyunlar</div>
+            </div>
+        </div>
+
+        <div class="results-grid" id="resultsList">
+            <div class="result-card">
+                <span class="cat">Riot Games</span>
+                <div class="p-img"><img src="assets/img/products/valo.png" onerror="this.src='https://via.placeholder.com/100?text=VALO'"></div>
+                <h3>Valorant 600 VP Paketi</h3>
+                <div class="p-price-box">
+                    <span class="price">115.00</span> <span>TL</span>
+                </div>
+                <a href="product.html" class="btn-go">İNCELE</a>
+            </div>
+
+            <div class="result-card">
+                <span class="cat">Riot Games</span>
+                <div class="p-img"><img src="assets/img/products/valo.png" onerror="this.src='https://via.placeholder.com/100?text=VALO'"></div>
+                <h3>Valorant 1200 VP Paketi</h3>
+                <div class="p-price-box">
+                    <span class="price">220.00</span> <span>TL</span>
+                </div>
+                <a href="product.html" class="btn-go">İNCELE</a>
+            </div>
+
+            <div class="result-card">
+                <span class="cat">Valve</span>
+                <div class="p-img"><img src="assets/img/products/steam.png" onerror="this.src='https://via.placeholder.com/100?text=STEAM'"></div>
+                <h3>Steam 50 TL Cüzdan Kodu</h3>
+                <div class="p-price-box">
+                    <span class="price">50.00</span> <span>TL</span>
+                </div>
+                <a href="product.html" class="btn-go">İNCELE</a>
+            </div>
+
+            <div class="result-card">
+                <span class="cat">Tencent</span>
+                <div class="p-img"><img src="assets/img/products/pubg.png" onerror="this.src='https://via.placeholder.com/100?text=PUBG'"></div>
+                <h3>PUBG Mobile 660 UC</h3>
+                <div class="p-price-box">
+                    <span class="price">199.90</span> <span>TL</span>
+                </div>
+                <a href="product.html" class="btn-go">İNCELE</a>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResultsBox">
+            <i>🔍</i>
+            <h2>Aradığınızı Bulamadık</h2>
+            <p>Lütfen yazım hatası yapmadığınızdan emin olun veya farklı bir anahtar kelime deneyin.</p>
+            <div style="margin-top: 30px;">
+                <button class="btn-search-page" style="position:static; padding:15px 40px;" onclick="location.reload()">ARAMAYI SIFIRLA</button>
+            </div>
+        </div>
+
+        <section class="suggested-section">
+            <h4>Popüler Aramalar</h4>
+            <div class="suggested-grid">
+                <div class="suggest-item">Valorant VP</div>
+                <div class="suggest-item">PUBG UC</div>
+                <div class="suggest-item">LoL RP</div>
+                <div class="suggest-item">Steam Kod</div>
+                <div class="suggest-item">Razer Gold</div>
+                <div class="suggest-item">Zula Altın</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="text-align:center; padding: 50px 0; color:var(--text-muted); font-size:13px; border-top:1px solid var(--border); margin-top:80px; background:white;">
+        <p>&copy; 2026 Turkpin. Aradığınız her şey burada.</p>
+    </footer>
+
+    <script>
+        // Basit Canlı Arama Simülasyonu
+        function liveSearch() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.result-card');
+            const noResults = document.getElementById('noResultsBox');
+            const resultsGrid = document.getElementById('resultsList');
+            const termDisplay = document.getElementById('searchTermDisplay');
+            
+            termDisplay.innerText = input || "Valorant";
+            
+            let found = 0;
+            cards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                if(title.includes(input)) {
+                    card.style.display = 'block';
+                    found++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('resultCount').innerText = found;
+
+            if(found === 0) {
+                resultsGrid.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                resultsGrid.style.display = 'grid';
+                noResults.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

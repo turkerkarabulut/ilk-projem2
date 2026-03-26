@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilim | Turkpin Sovereign</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --p: #ff6a70; --s: #0f172a; --bg: #f8fafc; --border: #e2e8f0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); display: flex; min-height: 100vh; }
+
+        /* SIDEBAR */
+        .sidebar { width: 320px; background: #fff; border-right: 1px solid var(--border); padding: 40px 20px; display: flex; flex-direction: column; position: fixed; height: 100%; }
+        .user-card { background: var(--s); padding: 30px; border-radius: 25px; color: #fff; margin-bottom: 40px; }
+        .avatar { width: 60px; height: 60px; background: var(--p); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 15px; font-size: 24px; }
+        .nav-item { padding: 18px 25px; border-radius: 15px; color: #64748b; font-weight: 700; text-decoration: none; margin-bottom: 8px; transition: 0.3s; display: block; }
+        .nav-item:hover, .nav-item.active { background: var(--p); color: #fff; }
+
+        /* MAIN STAGE */
+        .main { flex: 1; margin-left: 320px; padding: 60px 80px; }
+        .header { margin-bottom: 50px; }
+        .header h1 { font-size: 42px; font-weight: 800; letter-spacing: -2px; }
+        
+        .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+        .card { background: #fff; padding: 40px; border-radius: 30px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .card h3 { margin-bottom: 30px; font-size: 22px; }
+
+        /* FORMS */
+        .form-group { margin-bottom: 25px; }
+        label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 10px; color: #64748b; }
+        input { width: 100%; padding: 15px 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-weight: 600; }
+        .btn { background: var(--s); color: #fff; padding: 18px 40px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.3s; width: 100%; }
+        .btn:hover { background: var(--p); transform: translateY(-3px); }
+
+        /* STATS */
+        .stat-item { display: flex; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--bg); }
+        .stat-item b { color: var(--p); }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="user-card">
+            <div class="avatar" id="sideAvatar">US</div>
+            <h2 id="sideName">Sovereign Ajanı</h2>
+            <p style="opacity: 0.5; font-size: 12px;">Level 15 Üye</p>
+        </div>
+        <nav>
+            <a href="#" class="nav-item active">👤 Profil Bilgileri</a>
+            <a href="#" class="nav-item">📦 Siparişlerim</a>
+            <a href="#" class="nav-item">💳 Bakiye Yükle</a>
+            <a href="#" class="nav-item">🛡️ Güvenlik</a>
+            <a href="index.html" class="nav-item" style="margin-top: 40px; color: #ef4444;">🚪 Terminale Dön</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>Profil Kontrol <span style="color:var(--p)">Merkezi</span></h1>
+            <p>Hesap ayarlarını ve güvenlik protokollerini buradan yönet.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Kişisel Bilgiler</h3>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>TAM ADINIZ</label>
+                        <input type="text" id="userName" value="Sovereign Ajanı">
+                    </div>
+                    <div class="form-group">
+                        <label>E-POSTA ADRESİ</label>
+                        <input type="email" id="userEmail" value="quantum.ops@turkpin.com">
+                    </div>
+                    <div class="form-group">
+                        <label>TELEFON NUMARASI</label>
+                        <input type="text" value="+90 5XX XXX XX XX">
+                    </div>
+                    <button type="button" class="btn" onclick="saveProfile()">GÜNCELLEMELERİ KAYDET</button>
+                </form>
+            </div>
+
+            <div class="card" style="background: var(--s); color: #fff; height: fit-content;">
+                <h3>Cüzdan Özeti</h3>
+                <div class="stat-item">
+                    <span>Mevcut Bakiye</span>
+                    <b id="statBalance">1.250,00 TL</b>
+                </div>
+                <div class="stat-item">
+                    <span>Toplam Harcama</span>
+                    <b>4.850,00 TL</b>
+                </div>
+                <div class="stat-item">
+                    <span>Aktif Sipariş</span>
+                    <b>2 Adet</b>
+                </div>
+                <button class="btn" style="background: var(--p); margin-top: 30px;">+ BAKİYE YÜKLE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sayfa açıldığında ana sayfadaki verileri çek
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('tp_user')) || { name: "Ajan", balance: 0, initials: "??" };
+            document.getElementById('userName').value = user.name;
+            document.getElementById('sideName').innerText = user.name;
+            document.getElementById('sideAvatar').innerText = user.initials;
+            document.getElementById('statBalance').innerText = user.balance.toLocaleString('tr-TR') + " TL";
+        });
+
+        function saveProfile() {
+            const newName = document.getElementById('userName').value;
+            const user = JSON.parse(localStorage.getItem('tp_user')) || {};
+            user.name = newName;
+            user.initials = newName.substring(0,2).toUpperCase();
+            localStorage.setItem('tp_user', JSON.stringify(user));
+            alert("Protokol Güncellendi: Bilgileriniz başarıyla kaydedildi.");
+            location.reload();
+        }
+    </script>
+</body>
+</html>

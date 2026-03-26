@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gizlilik Politikası ve KVKK | Turkpin Güvenli Platform</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- [1] GLOBAL TASARIM DEĞİŞKENLERİ --- */
+        :root {
+            --primary: #ff6a70;
+            --primary-light: #fff5f5;
+            --secondary: #1a1a1a;
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-xl: 30px;
+            --radius-md: 12px;
+            --shadow-sm: 0 5px 15px rgba(0,0,0,0.03);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-dark); line-height: 1.8; }
+        a { text-decoration: none; color: var(--primary); font-weight: 600; }
+
+        .container { width: 1200px; max-width: 95%; margin: 0 auto; }
+
+        /* --- [2] HEADER ALANI --- */
+        .legal-header {
+            background: var(--white);
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo img { height: 45px; margin-bottom: 20px; }
+        .legal-header h1 { font-family: 'Poppins'; font-size: 36px; font-weight: 800; color: var(--secondary); }
+        .last-update { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+        /* --- [3] ANA İÇERİK YAPISI --- */
+        .legal-wrapper {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 50px;
+            padding-bottom: 100px;
+        }
+
+        /* Sol Navigasyon */
+        .legal-nav {
+            position: sticky;
+            top: 50px;
+            height: fit-content;
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .legal-nav h4 { margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+        .legal-nav ul li { list-style: none; margin-bottom: 15px; }
+        .legal-nav ul li a { color: var(--text-dark); font-size: 14px; transition: var(--transition); display: block; padding: 5px 0; }
+        .legal-nav ul li a:hover { color: var(--primary); padding-left: 5px; }
+
+        /* Sağ Metin Alanı */
+        .legal-content {
+            background: var(--white);
+            padding: 60px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .legal-section { margin-bottom: 50px; }
+        .legal-section h2 { 
+            font-family: 'Poppins'; 
+            font-size: 24px; 
+            margin-bottom: 20px; 
+            color: var(--secondary); 
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .legal-section h2::before {
+            content: ''; width: 6px; height: 24px; background: var(--primary); border-radius: 10px;
+        }
+
+        .legal-section p { margin-bottom: 20px; font-size: 15px; color: #475569; }
+        
+        .info-box {
+            background: var(--primary-light);
+            border-left: 5px solid var(--primary);
+            padding: 25px;
+            border-radius: var(--radius-md);
+            margin: 30px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .legal-list { margin-left: 20px; margin-bottom: 20px; }
+        .legal-list li { margin-bottom: 10px; font-size: 15px; color: #475569; list-style-type: square; }
+
+        /* --- [4] FOOTER BİLGİSİ --- */
+        .legal-footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .btn-back-home {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .btn-back-home:hover { background: var(--primary); transform: translateY(-3px); }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 992px) {
+            .legal-wrapper { grid-template-columns: 1fr; }
+            .legal-nav { display: none; }
+            .legal-content { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="legal-header">
+        <div class="container">
+            <div class="logo"><a href="index.html"><img src="assets/img/türkpinlogo.png" alt="Turkpin"></a></div>
+            <h1>Gizlilik Politikası</h1>
+            <p class="last-update">Son Güncelleme: 21 Mart 2026</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="legal-wrapper">
+            
+            <aside class="legal-nav">
+                <h4>Bölümler</h4>
+                <ul>
+                    <li><a href="#veri-toplama">1. Veri Toplama</a></li>
+                    <li><a href="#kullanim-amaci">2. Kullanım Amacı</a></li>
+                    <li><a href="#guvenlik">3. Veri Güvenliği</a></li>
+                    <li><a href="#cerezler">4. Çerez Politikası</a></li>
+                    <li><a href="#kvkk">5. KVKK Haklarınız</a></li>
+                    <li><a href="#iletisim">6. İletişim</a></li>
+                </ul>
+            </aside>
+
+            <article class="legal-content">
+                
+                <section class="legal-section" id="veri-toplama">
+                    <h2>Hangi Verileri Topluyoruz?</h2>
+                    <p>Turkpin olarak, size en iyi oyun ve E-pin hizmetini sunabilmek adına belirli kişisel verilerinizi toplamaktayız. Bu veriler şunları kapsamaktadır:</p>
+                    <ul class="legal-list">
+                        <li>Kimlik Bilgileri: Adınız, soyadınız.</li>
+                        <li>İletişim Bilgileri: E-posta adresiniz, telefon numaranız.</li>
+                        <li>İşlem Güvenliği: IP adresiniz, giriş çıkış kayıtlarınız.</li>
+                        <li>Ödeme Bilgileri: Banka işlem dekontları (Kredi kartı bilgileriniz asla sunucularımızda saklanmaz).</li>
+                    </ul>
+                </section>
+
+                <div class="info-box">
+                    💡 <b>Önemli Hatırlatma:</b> Kredi kartı ödemeleriniz 256-bit SSL sertifikalı ödeme kanalları üzerinden doğrudan banka altyapısı ile gerçekleştirilir. Turkpin personeli dahil hiç kimse kart bilgilerinize erişemez.
+                </div>
+
+                <section class="legal-section" id="kullanim-amaci">
+                    <h2>Verilerinizi Ne İçin Kullanıyoruz?</h2>
+                    <p>Toplanan verileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca aşağıdaki amaçlarla işlenmektedir:</p>
+                    <ul class="legal-list">
+                        <li>Satın aldığınız E-pin kodlarının size sorunsuz teslim edilmesi.</li>
+                        <li>Ödeme işlemlerinin doğrulanması ve sahteciliğin önlenmesi.</li>
+                        <li>Destek taleplerinize hızlı geri dönüş sağlanması.</li>
+                        <li>Kampanyalarımız hakkında (onayınız dahilinde) sizi bilgilendirmek.</li>
+                    </ul>
+                </section>
+
+                <section class="legal-section" id="guvenlik">
+                    <h2>Veri Güvenliği ve Saklama</h2>
+                    <p>Turkpin, verilerinizi korumak için askeri düzeyde şifreleme ve güvenlik duvarları kullanmaktadır. Verileriniz, yasal süreler boyunca veya üyeliğiniz devam ettiği sürece Türkiye sınırlarındaki yüksek güvenlikli veri merkezlerimizde barındırılmaktadır.</p>
+                </section>
+
+                <section class="legal-section" id="kvkk">
+                    <h2>KVKK Kapsamındaki Haklarınız</h2>
+                    <p>KVKK’nın 11. maddesi uyarınca her kullanıcı Turkpin'e başvurarak şu haklara sahiptir:</p>
+                    <ul class="legal-list">
+                        <li>Verilerinin işlenip işlenmediğini öğrenme.</li>
+                        <li>Verileri işlenmişse buna ilişkin bilgi talep etme.</li>
+                        <li>Yanlış işlenen verilerin düzeltilmesini isteme.</li>
+                        <li>Verilerin silinmesini veya yok edilmesini isteme (Hesap silme hakkı).</li>
+                    </ul>
+                </section>
+
+                <section class="legal-section" id="iletisim">
+                    <h2>Bizimle İletişime Geçin</h2>
+                    <p>Gizlilik politikamız hakkında sorularınız veya verilerinizle ilgili talepleriniz için veri sorumlusu ekibimize ulaşabilirsiniz:</p>
+                    <p><b>E-posta:</b> kvkk@turkpin.com<br>
+                    <b>Adres:</b> Turkpin Dijital Hizmetler Merkezi, Teknoloji Vadisi No:123, Bursa/Türkiye</p>
+                </section>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="index.html" class="btn-back-home">Anladım, Sayfaya Dön</a>
+                </div>
+
+            </article>
+        </div>
+    </main>
+
+    <footer class="legal-footer">
+        <div class="container">
+            <p style="font-size: 13px; color: var(--text-muted);">© 2026 Turkpin. Tüm yasal hakları saklıdır. Bu metin bilgilendirme amaçlıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hızlı Kaydırma Efekti
+        document.querySelectorAll('.legal-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
